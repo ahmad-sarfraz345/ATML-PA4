@@ -10,6 +10,7 @@ ATML-PA4/
 ├── requirements.txt           # Pinned Python dependencies
 ├── run_task1_kaggle.ipynb     # End-to-end Kaggle notebook for Task 1
 ├── run_task2_kaggle.ipynb     # End-to-end Kaggle notebook for Task 2
+├── run_task3_kaggle.ipynb     # End-to-end Kaggle notebook for Task 3
 ├── src/
 │   ├── task1/                 # Task 1: Pruning & Weight-Only Quantization
 │   │   ├── config.py          # Seeds, constants, model/dataset specs, method grids
@@ -26,10 +27,21 @@ ATML-PA4/
 │       ├── part_a_attention.py# A1 dense, A2 tiled online-softmax, A3 SDPA backend benchmarks
 │       ├── part_b_mqar.py     # B1/B2/B3 MQAR models, training, distance/offset diagnostics, sweeps
 │       ├── part_c_kv_cache.py # C1-C5 KV eviction, INT4 layouts, hybrid FP16+INT2, microbenchmarks
-│       └── run_task2.py       # End-to-end Task 2 orchestrator + results exporter
+│   │   └── run_task2.py       # End-to-end Task 2 orchestrator + results exporter
+│   └── task3/                 # Task 3: Policy Distillation & Speculative Decoding
+│       ├── config.py          # Models, budgets, seeds, recorded design decisions
+│       ├── data.py            # GSM8K/short-form loading, chat format, quota schedule, answer scoring
+│       ├── models.py          # Pinned-revision FP16 model/tokenizer loading
+│       ├── spec_decode.py     # Exact speculative sampling, toy Markov chi-square, KV rollback, timing, cost model
+│       ├── distill.py         # Teacher pool, off/on-policy forward-KL LoRA distillation, adapter merging
+│       ├── metrics.py         # KL/TV/agreement/expected-acceptance on prefix banks, bootstrap
+│       ├── evaluate.py        # Sanity checks, prefix banks, answer quality, timed benchmarks
+│       ├── analysis.py        # Report tables (CSV/JSON) from saved stage outputs
+│       └── run_task3.py       # Resumable stage orchestrator (2-GPU untimed stages, 1-GPU timing)
 └── tests/
     ├── test_task1_unit.py     # Unit tests for Task 1 bit-packing, byte accounting, tied params, sparsity
-    └── test_task2_unit.py     # Unit tests for Task 2 tiled attention, MQAR masks/gates, KV packing & budgets
+    ├── test_task2_unit.py     # Unit tests for Task 2 tiled attention, MQAR masks/gates, KV packing & budgets
+    └── test_task3_unit.py     # Unit tests for Task 3 sampler exactness, cache rollback, update splitting, scoring
 ```
 
 ## Reproducing Task 1
@@ -70,8 +82,48 @@ Or upload and run `run_task2_kaggle.ipynb` on Kaggle (`T4 x2`, using `cuda:0`) t
 
 * **Part A Tile Sizes**: Verifies `(32, 32)`, `(64, 64)`, `(128, 128)` at $L=512$ and benchmarks `(64, 64)` across $L \in \{256..8192\}$ (exact divisor of all lengths with balanced tile register footprint). Python tiled backward uses autograd and its intermediate-retention limitation is reported explicitly.
 * **Part B Classification Head & Training Stream**: Uses a 64-way value-space linear head (`128..191`) matching the `1/64` chance baseline, and streams `144,000` fresh deterministic `make_example('train', ...)` sequences per `(K, regime)` run.
-* **Part B3 Controlled Intervention**: Per-head input/forget-gated linear attention (`S_t = alpha_t S_{t-1} + beta_t phi(k_t) v_t^T`, chunked exact scan) adding `+0.51%` parameters (`< 5%`) and matching `ELU+1` persistent state bytes (`16,896` B/layer FP32) 1:1.
+* **Part B3 Controlled Intervention**: Per-head input/forget-gated linear attention (`S_t = alpha_t S_{t-1} + beta_t phi(k_t) v_t^T`, chunked exact scan) adding `+0.51%` parameters (`< 5%`) and matching `ELU+1` persistent state bytes (`16,896` B/layer FP32) 1:1. The forget-gate bias is initialized to `5.0` (`sigmoid(5) ≈ 0.993` retention/token). A first run with bias `2.0` (`0.88`/token, ≈1e-7 retention after 128 tokens) stayed at chance on all seeds; its outputs are preserved in `task 2 ran.ipynb`.
 * **Part C Granularity & Position-Index Accounting**: Independent per-`(layer, kv_head)` SnapKV-style retention using `q_proj` + rotary embeddings + FP32 masked attention on the working SDPA model; stores `uint16` original rotary position IDs (`2` bytes/entry/unit) inside the matched $M_4(L_{\text{pre}})$ serialized byte budget. Splits strictly at `\nQUESTION_BEGIN\n`.
+
+## Reproducing Task 3
+
+```bash
+python -m unittest tests.test_task3_unit -v
+python scripts/setup_data.py --public            # inside atml-pa4-datasets (GSM8K rows)
+python -m src.task3.run_task3 --data-root ./atml-pa4-datasets --output-dir ./results/task3 \
+    --work-dir ./task3_work --zip-path ./task3_results.zip
+```
+Or upload and run `run_task3_kaggle.ipynb` on Kaggle (`T4 x2`, ~4.5–5.5 h) to produce `task3_results.zip`. Every stage
+(`sanity, pool, banks_course, train, student_banks, quality, bank_metrics, speed, analysis`) can also be run alone with
+`--stage`, and finished stages are skipped on re-runs (`--force` recomputes). Untimed stages run on both GPUs in
+parallel; all latency/throughput measurements run on GPU 0 with nothing else executing. Merged checkpoints are written to
+`--work-dir` and are not zipped (they are rebuilt from the base model + saved adapter when missing).
+
+## Task 3 Design Choices
+
+* **Prompt format**: one user turn with the raw GSM8K question / short-form instruction in Qwen's chat template (default
+  system prompt, no added instruction), identical to the course prefix-bank recipe; EOS = Qwen `generation_config` ids
+  `{151645, 151643}`; temperature 1, top-p 1, no top-k, no repetition penalty.
+* **Prefix banks (deviation)**: `setup_data.py --prefix-banks` fails on transformers 4.57.1 (`generate()` rejects its
+  `generator=` argument) and would otherwise sample with Qwen's default `repetition_penalty=1.1`, i.e. not the
+  temperature-1 target law. Teacher and original-draft banks are therefore regenerated with our own sampler using the
+  course recipe exactly (same prompts, per-prompt seeds `6304 + 10007·j (+123)`, and position-selection rule). The
+  exact-speculative (γ = 4, original draft) and the four trained-student banks use the same rule.
+* **Exact speculative sampling**: batch size 1 (no padding); caches always cover a prefix of the committed sequence and are
+  cropped to `len(prefix) + n_accepted` after each round; proposals shrink near the length cap (`γ_eff = min(γ, remaining − 1)`).
+  Verified by a 100,000-sample 3-symbol Markov χ² test (and a rejected negative control that samples rejections from `p`),
+  tiny-model cache-consistency and joint-law tests, and real-model full-acceptance/one-token/EOS/cap/cache checks.
+* **Distillation schedule**: one fixed round-robin permutation (seed 6304) per category, shared by all runs; categories
+  interleaved proportionally to their 30k/10k quotas; exactly 256 teacher-scored tokens per update, splitting a response
+  at the boundary (its remaining positions are re-forwarded with the updated student). One shared frozen teacher pool,
+  covering the quota once, is used by both off-policy seeds; its generation cost is reported. Training seeds change the
+  LoRA initialization and on-policy rollouts. LoRA via `peft` (FP32 adapters, FP16 autocast + dynamic loss scaling).
+* **Scoring**: math = last `\boxed{}` content, else last number; short form = gold as a whole word (case-insensitive) for
+  correctness and exact trimmed match for format compliance. Standalone accuracy uses temperature-1 sampling, 2 paired
+  repetitions, caps 512/32; the 1.5B target is evaluated as a reference.
+* **Cost model**: `Ŝ = (1 + Σ_{j≤γ} α^j) / (γc + v_γ)`, with `c` and `v_γ` measured at contexts of 64/128/256/512 tokens
+  built from real prompts. The EOS-ignoring fixed-64 diagnostic uses the first 24 GSM8K test prompts; the unmerged-adapter
+  timing uses the on-policy seed-6304 adapter.
 
 ## Attribution
 
@@ -80,4 +132,5 @@ Or upload and run `run_task2_kaggle.ipynb` on Kaggle (`T4 x2`, using `cuda:0`) t
 * **OWL** outlier-weighed layerwise sparsity and **ShortGPT** block influence adapted from Yin et al. (2024) and Men et al. (2025).
 * **HellaSwag** prompt preprocessing and `acc_norm` scoring follow the `lm-evaluation-harness` convention (Gao et al., 2024).
 * **FlashAttention** online softmax tiling, **Longformer** sliding/dilated attention, **ELU+1** linear attention, **MQAR**, **SnapKV**, and **KIVI** follow Dao et al. (2022), Beltagy et al. (2020), Katharopoulos et al. (2020), Arora et al. (2024), Li et al. (2024), and Liu et al. (2024).
+* **Exact speculative sampling** follows Leviathan et al. (2023); on-/off-policy distillation follows DistillSpec (Zhou et al., 2024) and GKD (Agarwal et al., 2024); LoRA (Hu et al., 2022) uses the Hugging Face `peft` library. The prefix-bank position-selection rule is copied from the course `setup_data.py`.
 * Course dataset manifests and setup scripts come from `atml-pa4-datasets`.

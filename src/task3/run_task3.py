@@ -91,6 +91,12 @@ class Ctx:
         self.out.mkdir(parents=True, exist_ok=True)
         self.work.mkdir(parents=True, exist_ok=True)
         self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        if self.device.type == "cuda":
+            # Create the CUDA context up front: memory-stat calls such as reset_peak_memory_stats
+            # raise "Invalid device argument" in a fresh process before any CUDA allocation.
+            torch.cuda.set_device(self.device)
+            torch.empty(1, device=self.device)
+            torch.cuda.synchronize(self.device)
         self.revisions = load_revisions(self.data_root)
         self.tok = load_tokenizer(self.revisions, "target")
         self.test_prompts = load_test_prompts(self.data_root)

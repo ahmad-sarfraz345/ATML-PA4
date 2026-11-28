@@ -251,7 +251,10 @@ class MQARAttention(nn.Module):
             # Selective forget (alpha) and input write (beta) gates (~0.51% params, identical state size)
             self.gate_alpha = nn.Linear(d_model, n_heads, bias=True)
             self.gate_beta = nn.Linear(d_model, n_heads, bias=True)
-            nn.init.constant_(self.gate_alpha.bias, 2.0)  # start near slow decay
+            # Forget-gate bias 5.0 -> sigmoid(5) ~= 0.9933 retention per token, so ~19% of a write
+            # survives the maximum MQAR source-query distance (~250). The earlier bias of 2.0
+            # (0.88/token, ~1e-7 after 128 tokens) acted as a ~10-token window at initialization.
+            nn.init.constant_(self.gate_alpha.bias, 5.0)
             nn.init.constant_(self.gate_beta.bias, 0.0)
 
         self._mask_cache: Dict[Tuple[str, int, str], torch.Tensor] = {}

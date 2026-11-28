@@ -37,7 +37,7 @@ def paired_bootstrap_perplexity_diff(
     boot_nll_a = nll_a[idx].sum(axis=1) / sum_tok
     boot_nll_b = nll_b[idx].sum(axis=1) / sum_tok
     boot_ppl_a = np.exp(boot_nll_a)
-    boot_ppl_b = np.exp(boot_ppl_b)
+    boot_ppl_b = np.exp(boot_nll_b)
 
     diff_ppl = boot_ppl_a - boot_ppl_b
     diff_nll = boot_nll_a - boot_nll_b

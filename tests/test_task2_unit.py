@@ -111,6 +111,31 @@ class TestTask2Primitives(unittest.TestCase):
         self.assertLessEqual(hyb_bytes, budget_2048)
         self.assertEqual(compute_hybrid_bytes(k_hyb, 2048, 28, 2, 128), hyb_bytes)
 
+    def test_kv_quant_groups_not_spanning_zero(self):
+        """Regression: channel-wise key groups that are all-positive or all-negative (large per-channel
+        offsets, as produced by Qwen2.5's k_proj bias) must still reconstruct accurately."""
+        torch.manual_seed(6304)
+        B, H_kv, L, D = 1, 2, 128, 128
+        offsets = torch.linspace(-40.0, 40.0, D)              # every channel shifted far from zero
+        k = (torch.randn(B, H_kv, L, D) + offsets).to(torch.float16)
+        v = torch.randn(B, H_kv, L, D, dtype=torch.float16)
+        # Channel-wise groups see only one channel's small spread -> tight error (the old clamped
+        # zero-point gave ~83% here). Token-wise groups span the +/-40 offsets -> coarse but bounded.
+        tolerances = {(4, "kivi"): 0.01, (2, "kivi"): 0.05, (4, "tokenwise"): 0.05, (2, "tokenwise"): 0.25}
+        for bits in (4, 2):
+            for layout in ("tokenwise", "kivi"):
+                kh, vh, _ = quantize_kv_tensors(k, v, bits=bits, layout=layout)
+                rel = float((kh.float() - k.float()).norm() / k.float().norm())
+                tol = tolerances[(bits, layout)]
+                self.assertLess(rel, tol, f"bits={bits} layout={layout} rel_err={rel:.4f}")
+                pkg, _ = pack_and_unpack_kv_benchmark_tensors(k, v, bits=bits, layout=layout)
+                ku, vu = unpack_kv_benchmark_tensors(pkg, bits=bits, layout=layout)
+                self.assertTrue(torch.equal(kh, ku) and torch.equal(vh, vu))
+        # Constant groups must stay finite and exact.
+        kc = torch.full((1, 1, 64, 128), 3.5, dtype=torch.float16)
+        kh, vh, _ = quantize_kv_tensors(kc, kc, bits=4, layout="kivi")
+        self.assertTrue(torch.isfinite(kh).all() and torch.equal(kh, kc) and torch.equal(vh, kc))
+
 
 if __name__ == "__main__":
     unittest.main()

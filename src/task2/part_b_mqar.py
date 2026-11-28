@@ -17,6 +17,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .config import (
+    B3_FORGET_BIAS_INIT,
     MQAR_BATCH_SIZE,
     MQAR_CKPT_STEPS,
     MQAR_D_FF,
@@ -251,10 +252,12 @@ class MQARAttention(nn.Module):
             # Selective forget (alpha) and input write (beta) gates (~0.51% params, identical state size)
             self.gate_alpha = nn.Linear(d_model, n_heads, bias=True)
             self.gate_beta = nn.Linear(d_model, n_heads, bias=True)
-            # Forget-gate bias 5.0 -> sigmoid(5) ~= 0.9933 retention per token, so ~19% of a write
-            # survives the maximum MQAR source-query distance (~250). The earlier bias of 2.0
-            # (0.88/token, ~1e-7 after 128 tokens) acted as a ~10-token window at initialization.
-            nn.init.constant_(self.gate_alpha.bias, 5.0)
+            # Forget-gate bias B3_FORGET_BIAS_INIT = 10 -> sigmoid(10) ~= 0.99995 retention per token
+            # (~99% over the max MQAR distance of ~250), so at initialization B3 is almost exactly the
+            # ELU+1 baseline (a near-constant write gate cancels between numerator and denominator)
+            # and can only learn to forget. Earlier runs: bias 2.0 (0.88/token, ~1e-7 after 128
+            # tokens) and bias 5.0 (0.993/token) both stayed on the 1/K plateau for all seeds.
+            nn.init.constant_(self.gate_alpha.bias, B3_FORGET_BIAS_INIT)
             nn.init.constant_(self.gate_beta.bias, 0.0)
 
         self._mask_cache: Dict[Tuple[str, int, str], torch.Tensor] = {}
@@ -681,6 +684,8 @@ def run_part_b(data_root: Path, device: str = "cuda:0") -> Dict[str, Any]:
             "name": "gated_linear",
             "description": "Per-head input-gated forget/write linear attention (S_t = alpha_t S_{t-1} + beta_t phi(k_t) v_t^T)",
             "hypothesis": "Suppressing filler writes via learned beta_t and controlled decay alpha_t reduces associative interference in the 32x32 recurrent state at K=16 while preserving exact state-byte parity with linear_elu.",
+            "forget_gate_bias_init": B3_FORGET_BIAS_INIT,
+            "previous_initializations_tried": [2.0, 5.0],
             "dev_selection_rule": "Evaluate on mqar_development at checkpoints {500,1000,1500,2000,3000,4500} and keep highest-dev-accuracy checkpoint if different from 4500.",
         },
         "runs": runs,

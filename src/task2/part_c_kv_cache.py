@@ -115,6 +115,30 @@ def max_hybrid_fp16_positions_for_budget(
     raise RuntimeError(f"Budget {budget_bytes} too small for hybrid safeguards at L={L}")
 
 
+_FP16_MIN_SCALE = 2.0 ** -24  # smallest positive FP16 (subnormal); avoids a zero scale for constant groups
+
+
+def _minoffset_quantize(xg: torch.Tensor, bits: int) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Asymmetric min-offset quantizer over the last dim of `xg` (one group per row).
+
+    Metadata per group: FP16 scale s = (max - min) / (2^b - 1) and FP16 offset m = min.
+    q = clip(round((x - m) / s), 0, 2^b - 1), x_hat = s * q + m.
+    Unlike an integer zero-point clamped to [0, 2^b - 1], this stays exact for groups that do
+    not straddle zero (e.g. key channels with a large constant offset in the channel-wise layout).
+    """
+    qmax = float((1 << bits) - 1)
+    xmin = xg.amin(dim=-1, keepdim=True)
+    xmax = xg.amax(dim=-1, keepdim=True)
+    scale = ((xmax - xmin) / qmax).to(torch.float16).clamp(min=_FP16_MIN_SCALE)
+    offset = xmin.to(torch.float16)
+    q = torch.clamp(torch.round((xg - offset.float()) / scale.float()), 0.0, qmax).to(torch.int32)
+    return q, scale, offset
+
+
+def _minoffset_dequantize(q: torch.Tensor, scale: torch.Tensor, offset: torch.Tensor) -> torch.Tensor:
+    return (scale.float() * q.float() + offset.float()).to(torch.float16)
+
+
 def quantize_kv_tensors(
     k: torch.Tensor,
     v: torch.Tensor,
@@ -137,22 +161,16 @@ def quantize_kv_tensors(
     if L_grp == 0:
         return k.clone(), v.clone(), B * H_kv * L * 2 * D * 2
 
-    qmax = float((1 << bits) - 1)
-
     def _q_deq_last_dim(x: torch.Tensor) -> Tuple[torch.Tensor, int]:
-        # Quantize along last axis in groups of `group_size`
+        # Quantize along last axis in groups of `group_size` (min-offset convention)
         orig_shape = x.shape
         n_g = orig_shape[-1] // group_size
         xg = x.float().view(*orig_shape[:-1], n_g, group_size)
-        xmin = xg.amin(dim=-1, keepdim=True)
-        xmax = xg.amax(dim=-1, keepdim=True)
-        scale = ((xmax - xmin) / qmax).clamp(min=1e-8).to(torch.float16).float()
-        zp = torch.clamp(torch.round(-xmin / scale), 0.0, qmax).to(torch.float16).float()
-        q = torch.clamp(torch.round(xg / scale) + zp, 0.0, qmax).to(torch.int32)
+        q, scale, offset = _minoffset_quantize(xg, bits)
         if verify_packing:
             packed = pack_uint_values(q, bits)
             assert torch.equal(unpack_uint_values(packed, bits, q.numel()).view_as(q), q)
-        x_hat = (scale * (q.float() - zp)).to(torch.float16).view(*orig_shape)
+        x_hat = _minoffset_dequantize(q, scale, offset).view(*orig_shape)
         bytes_used = q.numel() * bits // 8 + (q.numel() // group_size) * 4
         return x_hat, bytes_used
 
@@ -187,20 +205,14 @@ def pack_and_unpack_kv_benchmark_tensors(
     """Actual physical packing of KV tensors into uint8 + FP16 scales/zero-points."""
     B, H_kv, L, D = k.shape
     L_grp = (L // group_size) * group_size
-    qmax = float((1 << bits) - 1)
 
     def _pack_last(x: torch.Tensor):
         orig_shape = x.shape
         n_g = orig_shape[-1] // group_size
         xg = x.float().view(*orig_shape[:-1], n_g, group_size)
-        xmin = xg.amin(dim=-1, keepdim=True)
-        xmax = xg.amax(dim=-1, keepdim=True)
-        scale = ((xmax - xmin) / qmax).clamp(min=1e-8).to(torch.float16)
-        s_f = scale.float()
-        zp = torch.clamp(torch.round(-xmin / s_f), 0.0, qmax).to(torch.float16)
-        q = torch.clamp(torch.round(xg / s_f) + zp.float(), 0.0, qmax).to(torch.int32)
+        q, scale, offset = _minoffset_quantize(xg, bits)
         packed = pack_uint_values(q, bits)
-        return packed, scale, zp, orig_shape
+        return packed, scale, offset, orig_shape
 
     v_pack = _pack_last(v[:, :, :L_grp, :])
     if layout == "tokenwise":
@@ -227,12 +239,11 @@ def unpack_kv_benchmark_tensors(
     k_pack, v_pack, k_rem, v_rem, L_grp = pkg
 
     def _unpack_last(pack_tuple):
-        packed, scale, zp, orig_shape = pack_tuple
+        packed, scale, offset, orig_shape = pack_tuple
         n_g = orig_shape[-1] // group_size
         numel = int(np.prod(orig_shape))
-        q = unpack_uint_values(packed, bits, numel).view(*orig_shape[:-1], n_g, group_size).float()
-        x = (scale.float() * (q - zp.float())).to(torch.float16).view(*orig_shape)
-        return x
+        q = unpack_uint_values(packed, bits, numel).view(*orig_shape[:-1], n_g, group_size)
+        return _minoffset_dequantize(q, scale, offset).view(*orig_shape)
 
     v_hat = _unpack_last(v_pack)
     k_raw = _unpack_last(k_pack)

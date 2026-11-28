@@ -40,6 +40,9 @@ MQAR_MIN_LR_FRAC: float = 0.15
 MQAR_GRAD_CLIP: float = 1.0
 MQAR_CKPT_STEPS: Tuple[int, ...] = (500, 1000, 1500, 2000, 3000, 4500)
 MQAR_SWEEP_LENGTHS: Tuple[int, ...] = (256, 1024, 4096, 8192)
+# B3 gated linear attention: forget-gate bias at init (sigmoid(10) ~= 0.99995 retention/token,
+# i.e. starts ~identical to the ELU+1 baseline). Earlier runs used 2.0 and 5.0.
+B3_FORGET_BIAS_INIT: float = 10.0
 
 # Part C: Pretrained KV Memory
 PART_C_MODEL_ID: str = "Qwen/Qwen2.5-1.5B-Instruct"

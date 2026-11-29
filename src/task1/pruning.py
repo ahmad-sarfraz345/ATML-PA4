@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import torch
@@ -158,11 +158,17 @@ def compute_nonuniform_sparsity_allocation(
     target_total_zeros: int,
     s_min: float = P3_MIN_SPARSITY,
     s_max: float = P3_MAX_SPARSITY,
+    unit_zero_bounds: Optional[List[Tuple[int, int]]] = None,
 ) -> Tuple[Dict[str, float], Dict[str, int]]:
     """Map unit sensitivity values (higher = more sensitive = less pruning) to exact sparsities.
 
     Uses z-score linear allocation clipped to [s_min, s_max] with bisection for budget
     conservation and integer residual adjustment so sum(zeros) == target_total_zeros exactly.
+
+    `unit_zero_bounds` gives each unit's exact integer [min, max] zero count. For block units it
+    must be the sum of the member projections' integer bounds: ceil/floor of s * numel at block
+    level can exceed what the projections can hold (by 2 zeros at s=0.85 for Qwen2.5-1.5B), which
+    previously made the projection expansion loop forever.
     """
     keys = [k for k, _, _ in unit_sensitivities]
     numels = np.array([n for _, n, _ in unit_sensitivities], dtype=np.int64)
@@ -182,8 +188,16 @@ def compute_nonuniform_sparsity_allocation(
             hi = mid
     s_vec = np.clip(target_sparsity - lam * z + 0.5 * (lo + hi), s_min, s_max)
 
-    min_zeros = np.ceil(s_min * numels).astype(np.int64)
-    max_zeros = np.floor(s_max * numels).astype(np.int64)
+    if unit_zero_bounds is not None:
+        min_zeros = np.array([b[0] for b in unit_zero_bounds], dtype=np.int64)
+        max_zeros = np.array([b[1] for b in unit_zero_bounds], dtype=np.int64)
+    else:
+        min_zeros = np.ceil(s_min * numels).astype(np.int64)
+        max_zeros = np.floor(s_max * numels).astype(np.int64)
+    if not int(min_zeros.sum()) <= target_total_zeros <= int(max_zeros.sum()):
+        raise ValueError(
+            f"target_total_zeros={target_total_zeros} outside feasible [{int(min_zeros.sum())}, {int(max_zeros.sum())}]"
+        )
     z_int = np.clip(np.round(numels * s_vec).astype(np.int64), min_zeros, max_zeros)
 
     # Exact integer residual adjustment
@@ -197,11 +211,17 @@ def compute_nonuniform_sparsity_allocation(
             reverse=True,
         )
         idx_pos = 0
+        since_progress = 0
         while residual != 0:
             i = candidates[idx_pos % len(candidates)]
             if (step > 0 and z_int[i] < max_zeros[i]) or (step < 0 and z_int[i] > min_zeros[i]):
                 z_int[i] += step
                 residual -= step
+                since_progress = 0
+            else:
+                since_progress += 1
+                if since_progress > len(candidates):   # feasibility was checked above; guard anyway
+                    raise RuntimeError("P3 residual adjustment cannot make progress")
             idx_pos += 1
 
     assert int(z_int.sum()) == target_total_zeros
@@ -262,6 +282,28 @@ def build_p3_unit_sensitivities(
     raise ValueError(f"Unknown P3 scheme: {scheme}")
 
 
+def unit_integer_zero_bounds(
+    model: nn.Module,
+    unit_granularity: str,
+    unit_keys: List[str],
+    s_min: float = P3_MIN_SPARSITY,
+    s_max: float = P3_MAX_SPARSITY,
+) -> List[Tuple[int, int]]:
+    """Exact integer [min, max] zeroed weights per allocation unit, consistent with the per-projection
+    bounds used when a block unit is expanded (sum over the block's projections)."""
+    eligible = enumerate_eligible_projections(model)
+    proj_bounds = {info.key: (int(math.ceil(s_min * info.numel)), int(math.floor(s_max * info.numel)))
+                   for info, _ in eligible}
+    if unit_granularity == "projection":
+        return [proj_bounds[k] for k in unit_keys]
+    out = []
+    for k in unit_keys:
+        l_idx = int(k[1:])
+        members = [proj_bounds[info.key] for info, _ in eligible if info.layer_idx == l_idx]
+        out.append((sum(b[0] for b in members), sum(b[1] for b in members)))
+    return out
+
+
 def expand_unit_zeros_to_projections(
     model: nn.Module,
     unit_granularity: str,
@@ -288,14 +330,23 @@ def expand_unit_zeros_to_projections(
             max(min_z[i], min(max_z[i], int(round(b_sparsity * info.numel))))
             for i, info in enumerate(block_items)
         ]
+        if not sum(min_z) <= b_target <= sum(max_z):
+            raise ValueError(f"{b_key}: block target {b_target} outside per-projection bounds "
+                             f"[{sum(min_z)}, {sum(max_z)}]")
         rem = b_target - sum(z_alloc)
         step = 1 if rem > 0 else -1
         idx = 0
+        since_progress = 0
         while rem != 0:
             j = idx % len(block_items)
             if (step > 0 and z_alloc[j] < max_z[j]) or (step < 0 and z_alloc[j] > min_z[j]):
                 z_alloc[j] += step
                 rem -= step
+                since_progress = 0
+            else:
+                since_progress += 1
+                if since_progress > len(block_items):
+                    raise RuntimeError(f"{b_key}: projection expansion cannot make progress")
             idx += 1
         for info, z_val in zip(block_items, z_alloc):
             proj_zeros[info.key] = z_val
@@ -314,7 +365,8 @@ def apply_nonuniform_wanda_pruning(
     """Apply P3 nonuniform Wanda pruning with exact total zero-weight matching."""
     granularity, units = build_p3_unit_sensitivities(model, cal, wanda_stats, scheme, target_sparsity)
     unit_sparsity_map, unit_zeros_map = compute_nonuniform_sparsity_allocation(
-        units, target_sparsity=target_sparsity, lam=lam, target_total_zeros=target_total_zeros
+        units, target_sparsity=target_sparsity, lam=lam, target_total_zeros=target_total_zeros,
+        unit_zero_bounds=unit_integer_zero_bounds(model, granularity, [k for k, _, _ in units]),
     )
     proj_zeros_map = expand_unit_zeros_to_projections(model, granularity, unit_zeros_map)
 

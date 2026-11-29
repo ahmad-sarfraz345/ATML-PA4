@@ -115,28 +115,46 @@ def max_hybrid_fp16_positions_for_budget(
     raise RuntimeError(f"Budget {budget_bytes} too small for hybrid safeguards at L={L}")
 
 
-_FP16_MIN_SCALE = 2.0 ** -24  # smallest positive FP16 (subnormal); avoids a zero scale for constant groups
+_FP16_MIN_SCALE = 2.0 ** -24  # smallest positive FP16 (subnormal); only used for all-zero groups
+_ZP_MAX_ABS = 1024.0           # |z| bound: integers up to 2048 are exact in FP16
+
+# Diagnostics accumulated across calls (reset/read by evaluate_policy_on_case).
+QUANT_DIAG: Dict[str, int] = {"groups": 0, "scale_floor_active": 0}
 
 
-def _minoffset_quantize(xg: torch.Tensor, bits: int) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Asymmetric min-offset quantizer over the last dim of `xg` (one group per row).
+def reset_quant_diag() -> None:
+    QUANT_DIAG["groups"] = 0
+    QUANT_DIAG["scale_floor_active"] = 0
 
-    Metadata per group: FP16 scale s = (max - min) / (2^b - 1) and FP16 offset m = min.
-    q = clip(round((x - m) / s), 0, 2^b - 1), x_hat = s * q + m.
-    Unlike an integer zero-point clamped to [0, 2^b - 1], this stays exact for groups that do
-    not straddle zero (e.g. key channels with a large constant offset in the channel-wise layout).
+
+def _zp_quantize(xg: torch.Tensor, bits: int) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Asymmetric integer-zero-point quantizer over the last dim of `xg` (one group per row).
+
+    Metadata per group (4 bytes): FP16 scale s and FP16 integer zero-point z (the "offset").
+        s = max((max - min) / (2^b - 1), max(|min|, |max|) / 1024)
+        z = round(-min / s)                      (NOT clamped to [0, 2^b - 1])
+        q = clip(round(x / s) + z, 0, 2^b - 1),  x_hat = s * (q - z)
+    The grid is aligned with zero for every group, so near-zero values in outlier-dominated
+    token-wise groups are represented as well as with a clamped zero-point, while channel-wise groups
+    that do not straddle zero (large per-channel key offsets) are no longer saturated. The scale
+    floor keeps |z| <= 1024 so z is exactly representable in FP16; it only activates when a group's
+    range is below ~1.5% of its magnitude, where the error stays at FP16 rounding level.
     """
     qmax = float((1 << bits) - 1)
     xmin = xg.amin(dim=-1, keepdim=True)
     xmax = xg.amax(dim=-1, keepdim=True)
-    scale = ((xmax - xmin) / qmax).to(torch.float16).clamp(min=_FP16_MIN_SCALE)
-    offset = xmin.to(torch.float16)
-    q = torch.clamp(torch.round((xg - offset.float()) / scale.float()), 0.0, qmax).to(torch.int32)
-    return q, scale, offset
+    s_range = (xmax - xmin) / qmax
+    s_floor = torch.maximum(xmin.abs(), xmax.abs()) / _ZP_MAX_ABS
+    scale = torch.maximum(s_range, s_floor).to(torch.float16).clamp(min=_FP16_MIN_SCALE)
+    zp = torch.round(-xmin / scale.float()).to(torch.float16)
+    q = torch.clamp(torch.round(xg / scale.float()) + zp.float(), 0.0, qmax).to(torch.int32)
+    QUANT_DIAG["groups"] += int(scale.numel())
+    QUANT_DIAG["scale_floor_active"] += int((s_floor > s_range).sum())
+    return q, scale, zp
 
 
-def _minoffset_dequantize(q: torch.Tensor, scale: torch.Tensor, offset: torch.Tensor) -> torch.Tensor:
-    return (scale.float() * q.float() + offset.float()).to(torch.float16)
+def _zp_dequantize(q: torch.Tensor, scale: torch.Tensor, zp: torch.Tensor) -> torch.Tensor:
+    return (scale.float() * (q.float() - zp.float())).to(torch.float16)
 
 
 def quantize_kv_tensors(
@@ -162,15 +180,15 @@ def quantize_kv_tensors(
         return k.clone(), v.clone(), B * H_kv * L * 2 * D * 2
 
     def _q_deq_last_dim(x: torch.Tensor) -> Tuple[torch.Tensor, int]:
-        # Quantize along last axis in groups of `group_size` (min-offset convention)
+        # Quantize along last axis in groups of `group_size` (integer zero-point convention)
         orig_shape = x.shape
         n_g = orig_shape[-1] // group_size
         xg = x.float().view(*orig_shape[:-1], n_g, group_size)
-        q, scale, offset = _minoffset_quantize(xg, bits)
+        q, scale, offset = _zp_quantize(xg, bits)
         if verify_packing:
             packed = pack_uint_values(q, bits)
             assert torch.equal(unpack_uint_values(packed, bits, q.numel()).view_as(q), q)
-        x_hat = _minoffset_dequantize(q, scale, offset).view(*orig_shape)
+        x_hat = _zp_dequantize(q, scale, offset).view(*orig_shape)
         bytes_used = q.numel() * bits // 8 + (q.numel() // group_size) * 4
         return x_hat, bytes_used
 
@@ -210,7 +228,7 @@ def pack_and_unpack_kv_benchmark_tensors(
         orig_shape = x.shape
         n_g = orig_shape[-1] // group_size
         xg = x.float().view(*orig_shape[:-1], n_g, group_size)
-        q, scale, offset = _minoffset_quantize(xg, bits)
+        q, scale, offset = _zp_quantize(xg, bits)
         packed = pack_uint_values(q, bits)
         return packed, scale, offset, orig_shape
 
@@ -243,7 +261,7 @@ def unpack_kv_benchmark_tensors(
         n_g = orig_shape[-1] // group_size
         numel = int(np.prod(orig_shape))
         q = unpack_uint_values(packed, bits, numel).view(*orig_shape[:-1], n_g, group_size)
-        return _minoffset_dequantize(q, scale, offset).view(*orig_shape)
+        return _zp_dequantize(q, scale, offset).view(*orig_shape)
 
     v_hat = _unpack_last(v_pack)
     k_raw = _unpack_last(k_pack)
@@ -454,6 +472,7 @@ def evaluate_policy_on_case(
     budget_bytes, fp16_pre_bytes = compute_kv_budget_bytes(l_pre, n_layers, h_kv, d_h, bits=4)
 
     torch.cuda.reset_peak_memory_stats(device)
+    reset_quant_diag()
     t_score0 = time.perf_counter()
 
     edited_kv: List[Tuple[torch.Tensor, torch.Tensor]] = []
@@ -555,6 +574,7 @@ def evaluate_policy_on_case(
 
     torch.cuda.synchronize(device)
     compress_time_s = time.perf_counter() - t_score0
+    prompt_quant_diag = dict(QUANT_DIAG)   # prompt-cache quantization groups (before decode-time flushes)
 
     # Prefill the identical question suffix with original rotary position_ids & physical cache_position
     cache = build_dynamic_cache(edited_kv)
@@ -685,6 +705,8 @@ def evaluate_policy_on_case(
         "realized_frac_of_fp16": realized_pre_bytes / fp16_pre_bytes,
         "shared_decode_fp16_bytes": shared_decode_bytes,
         "total_live_cache_bytes": realized_pre_bytes + shared_decode_bytes,
+        "quant_groups": prompt_quant_diag["groups"],
+        "quant_groups_scale_floor_active": prompt_quant_diag["scale_floor_active"],
         "compress_time_s": compress_time_s,
         "suffix_prefill_s": suffix_prefill_s,
         "decode_time_s": decode_time_s,
@@ -934,6 +956,8 @@ def run_part_c(data_root: Path, revisions_obj: Dict[str, Any], device: str = "cu
             "mean_compress_and_score_s": float(np.mean([r["compress_time_s"] + r["importance_scoring_s"] for r in recs])),
             "mean_decode_s": float(np.mean([r["decode_time_s"] for r in recs])),
             "max_peak_allocated_bytes": int(max(r["peak_allocated_bytes"] for r in recs)),
+            "quant_groups_total": int(sum(r["quant_groups"] for r in recs)),
+            "quant_groups_scale_floor_active": int(sum(r["quant_groups_scale_floor_active"] for r in recs)),
         }
 
     bootstrap_diffs = {

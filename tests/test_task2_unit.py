@@ -131,6 +131,14 @@ class TestTask2Primitives(unittest.TestCase):
                 pkg, _ = pack_and_unpack_kv_benchmark_tensors(k, v, bits=bits, layout=layout)
                 ku, vu = unpack_kv_benchmark_tensors(pkg, bits=bits, layout=layout)
                 self.assertTrue(torch.equal(kh, ku) and torch.equal(vh, vu))
+        # Token-wise groups dominated by one outlier channel: the grid must stay aligned with zero
+        # (a min-anchored grid raised this case's error from ~0.127 to ~0.178 and broke token-wise INT4).
+        torch.manual_seed(0)
+        ko = torch.randn(1, 1, 64 * 64, 64)
+        ko[..., 5] = 60.0
+        kh, _, _ = quantize_kv_tensors(ko.half(), ko.half(), bits=4, layout="tokenwise")
+        rel = float((kh.float() - ko.half().float()).norm() / ko.half().float().norm())
+        self.assertLess(rel, 0.135, f"token-wise outlier group rel_err={rel:.4f}")
         # Constant groups must stay finite and exact.
         kc = torch.full((1, 1, 64, 128), 3.5, dtype=torch.float16)
         kh, vh, _ = quantize_kv_tensors(kc, kc, bits=4, layout="kivi")

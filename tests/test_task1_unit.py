@@ -9,7 +9,13 @@ import torch
 import torch.nn as nn
 
 from src.task1.model_utils import count_model_parameters
-from src.task1.pruning import compute_nonuniform_sparsity_allocation, compute_sparse_storage_bytes
+from src.task1.model_utils import enumerate_eligible_projections
+from src.task1.pruning import (
+    compute_nonuniform_sparsity_allocation,
+    compute_sparse_storage_bytes,
+    expand_unit_zeros_to_projections,
+    unit_integer_zero_bounds,
+)
 from src.task1.quantization import (
     compute_projection_packed_bytes,
     pack_uint_values,
@@ -98,6 +104,41 @@ class TestTask1Primitives(unittest.TestCase):
         for sp in sp_map.values():
             self.assertGreaterEqual(sp, 0.10)
             self.assertLessEqual(sp, 0.85)
+
+    def test_p3_block_units_at_clip_bounds_terminate_exactly(self):
+        """Regression: block units clipped at s=0.85 / s=0.10 with Qwen2.5-1.5B projection shapes.
+
+        Block-level floor(0.85 * numel) exceeds the sum of per-projection floors by 2, which made the
+        projection expansion loop forever (the first Kaggle Task 1 run hung in P3 dev selection).
+        """
+        class _MetaBlock(nn.Module):
+            def __init__(self):
+                super().__init__()
+                H, KV, I = 1536, 256, 8960
+                lin = lambda i, o: nn.Linear(i, o, bias=False, device="meta")
+                self.self_attn = nn.Module()
+                self.self_attn.q_proj, self.self_attn.k_proj = lin(H, H), lin(H, KV)
+                self.self_attn.v_proj, self.self_attn.o_proj = lin(H, KV), lin(H, H)
+                self.mlp = nn.Module()
+                self.mlp.gate_proj, self.mlp.up_proj, self.mlp.down_proj = lin(H, I), lin(H, I), lin(I, H)
+
+        m = nn.Module()
+        m.model = nn.Module()
+        m.model.layers = nn.ModuleList([_MetaBlock() for _ in range(6)])
+        eligible = enumerate_eligible_projections(m)
+        # (sparsity, lambda, block-0 sensitivity, which bound block 0 must hit)
+        for sp, lam, s0, side in ((0.75, 0.15, -9.0, 1), (0.50, 0.25, 9.0, 0)):
+            sens = [s0, 0, 0, 0, 0, 0]
+            target = sum(int(round(sp * info.numel)) for info, _ in eligible)
+            units = [(f"L{l:02d}", sum(i.numel for i, _ in eligible if i.layer_idx == l), sens[l]) for l in range(6)]
+            bounds = unit_integer_zero_bounds(m, "block", [u[0] for u in units])
+            _, zmap = compute_nonuniform_sparsity_allocation(units, sp, lam, target, unit_zero_bounds=bounds)
+            self.assertEqual(zmap["L00"], bounds[0][side])   # block 0 is clipped: exercises the bug path
+            proj = expand_unit_zeros_to_projections(m, "block", zmap)
+            self.assertEqual(sum(proj.values()), target)
+            for info, _ in eligible:
+                self.assertGreaterEqual(proj[info.key], math.ceil(0.10 * info.numel))
+                self.assertLessEqual(proj[info.key], math.floor(0.85 * info.numel))
 
     def test_q3_milp_respects_budget(self):
         m = _DummyModel()

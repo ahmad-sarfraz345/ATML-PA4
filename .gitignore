@@ -5,7 +5,12 @@ __pycache__/
 .ipynb_checkpoints/
 atml-pa4-datasets/
 data/
-results/
 hf_cache/
 *.zip
+!report/pa4_report_overleaf.zip
 .DS_Store
+
+# Kaggle run logs and personal/course reference material (not part of the submission)
+*ran.ipynb
+my reports/
+sample reports/

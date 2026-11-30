@@ -1,0 +1,23 @@
+{
+  "final_cal_rel_l2_vs_wt2_nll": {
+    "n": 17,
+    "pearson_r": 0.8765750264521083,
+    "pearson_p": 3.910375399866364e-06,
+    "spearman_rho": 0.9681372549019608,
+    "spearman_p": 1.9909901926022065e-10
+  },
+  "final_cal_rel_l2_vs_c4_nll": {
+    "n": 17,
+    "pearson_r": 0.8679599487781603,
+    "pearson_p": 6.319388271841519e-06,
+    "spearman_rho": 0.9705882352941178,
+    "spearman_p": 1.1001306700206495e-10
+  },
+  "final_cal_rel_l2_vs_hs_acc_norm": {
+    "n": 17,
+    "pearson_r": -0.8868829127534232,
+    "pearson_p": 2.097198245924972e-06,
+    "spearman_rho": -0.7181372549019608,
+    "spearman_p": 0.001167042444328288
+  }
+}

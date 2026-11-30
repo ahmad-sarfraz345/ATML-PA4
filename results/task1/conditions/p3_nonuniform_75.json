@@ -1,0 +1,1622 @@
+{
+  "condition": "p3_nonuniform_75",
+  "category": "P3_nonuniform",
+  "compression_time_s": 376.68750082800034,
+  "eval_time_s": 84.05464697699972,
+  "wikitext2": {
+    "num_windows": 437,
+    "n_scored_tokens": 50000,
+    "total_nll": 279163.16244125366,
+    "mean_nll": 5.583263248825073,
+    "perplexity": 265.9380132751298
+  },
+  "c4_val": {
+    "num_windows": 177,
+    "n_scored_tokens": 50000,
+    "total_nll": 265345.6655578613,
+    "mean_nll": 5.306913311157227,
+    "perplexity": 201.72659916567403
+  },
+  "hellaswag": {
+    "num_examples": 512,
+    "prompt_format": "lm-eval hellaswag zero-shot v1: query = preprocess(activity_label + \": \" + ctx_a + \" \" + capitalize(ctx_b)); continuation = \" \" + preprocess(ending); acc_norm = argmax(sum_logprob / len(preprocess(ending)))",
+    "bpe_boundary_fallbacks": 0,
+    "acc": 0.283203125,
+    "acc_norm": 0.34375,
+    "raw_correct": 145,
+    "norm_correct": 176
+  },
+  "calibration_layer_error": {
+    "num_sequences": 32,
+    "per_layer_mse": [
+      8.488315021774422e-05,
+      2.8985630869865417,
+      12.805180152257284,
+      12.955437660217285,
+      13.082276026407877,
+      13.096408923467001,
+      13.174787759780884,
+      13.253663221995035,
+      13.330268621444702,
+      13.437048037846884,
+      13.526126305262247,
+      13.665754795074463,
+      13.65709638595581,
+      13.790603955586752,
+      13.81285015741984,
+      13.936512152353922,
+      14.014286359151205,
+      14.27960999806722,
+      14.516779581705729,
+      15.066483497619629,
+      15.555480798085531,
+      16.813187917073567,
+      18.35475492477417,
+      20.237487475077312,
+      23.127087434132893,
+      25.95871702829997,
+      16.722259044647217,
+      29.226924578348797
+    ],
+    "per_layer_rel_l2": [
+      0.01881101788264163,
+      0.2756744533653599,
+      0.28204021120977807,
+      0.27834729019729454,
+      0.27667271769956087,
+      0.27338320561644275,
+      0.2739791185961674,
+      0.2745934877992346,
+      0.27530022677031774,
+      0.27622514006657184,
+      0.27706833953084253,
+      0.2783320961313869,
+      0.2782147329562137,
+      0.2794590728842492,
+      0.27976439804164754,
+      0.28099275758623943,
+      0.2816995111528042,
+      0.28409406405242005,
+      0.28598903655233787,
+      0.290661167789861,
+      0.29457608054368795,
+      0.3037641864564876,
+      0.3144933604585796,
+      0.3252143830708779,
+      0.3411817118078062,
+      0.3521066464387235,
+      0.544396357769652,
+      0.6340762066394486
+    ],
+    "mean_layer_rel_l2": 0.301111106395237,
+    "final_layer_rel_l2": 0.6340762066394486,
+    "final_layer_mse": 29.226924578348797
+  },
+  "storage": {
+    "storage_format": "1bit_mask_per_eligible_weight_plus_fp16_nonzero_matrix_byte_aligned",
+    "dense_fp16_total_bytes": 3087428608,
+    "eligible_mask_bytes": 163774464,
+    "eligible_nonzero_bytes": 655097856,
+    "eligible_sparse_bytes": 818872320,
+    "excluded_fp16_bytes": 467037184,
+    "total_sparse_bytes": 1285909504,
+    "compression_ratio_vs_dense": 2.400968807210869,
+    "effective_bits_per_eligible_weight": 5.0
+  },
+  "runtime_resources": {
+    "execution_mode": "dense_fp16_cuda",
+    "prefill_512": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 117.1839146998991,
+      "std_ms": 1.9199814429111624,
+      "median_ms": 116.22225349969995,
+      "tokens_per_sec": 4369.200340432396,
+      "all_ms": [
+        118.35227399978976,
+        120.53814499995497,
+        119.71856699983618,
+        116.46046199984994,
+        115.83668600042074,
+        114.79596700019101,
+        118.34905299974707,
+        115.97907899977145,
+        115.82486899987998,
+        115.98404499954995
+      ]
+    },
+    "prefill_2048": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 753.4248026000569,
+      "std_ms": 2.3115436988673737,
+      "median_ms": 754.348447500206,
+      "tokens_per_sec": 2718.2540220767687,
+      "all_ms": [
+        754.5353139998952,
+        754.2160620000686,
+        749.1169239997362,
+        754.9423050004407,
+        754.4808330003434,
+        752.3952320002536,
+        756.4270709999619,
+        749.8576799998773,
+        753.6704399999508,
+        754.6061650000411
+      ]
+    },
+    "decode_64": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 2029.3133795999438,
+      "std_ms": 16.456785940519143,
+      "median_ms": 2033.561015000032,
+      "tokens_per_sec": 31.53776082263691,
+      "all_ms": [
+        2048.054844000035,
+        2037.8383460001714,
+        2024.3095060000087,
+        1994.49384799982,
+        2019.2793950000123,
+        2029.2836839998927,
+        2046.5810619998592,
+        2015.4494989997147,
+        2038.4912979998262,
+        2039.352314000098
+      ]
+    },
+    "peak_allocated_bytes": 3793796608,
+    "peak_reserved_bytes": 11137974272,
+    "peak_allocated_by_op_bytes": {
+      "prefill_512": 3278552576,
+      "prefill_2048": 3793796608,
+      "decode_64": 3623052288
+    }
+  },
+  "compression_meta": {
+    "method": "p3_shortgpt_block_lam0.15",
+    "scheme": "shortgpt_block",
+    "lambda": 0.15,
+    "allocation_unit": "block",
+    "target_sparsity": 0.75,
+    "total_eligible": 1310195712,
+    "total_zeros": 982646784,
+    "total_nnz": 327548928,
+    "achieved_sparsity": 0.75,
+    "nonzero_fraction": 0.25,
+    "unit_sensitivities": {
+      "L00": 0.96470548491925,
+      "L01": 0.12990589253604412,
+      "L02": 0.12106436863541603,
+      "L03": 0.10243389382958412,
+      "L04": 0.1022464893758297,
+      "L05": 0.08784155733883381,
+      "L06": 0.09490201994776726,
+      "L07": 0.08497232757508755,
+      "L08": 0.07236119173467159,
+      "L09": 0.06112008914351463,
+      "L10": 0.05802017264068127,
+      "L11": 0.05565541051328182,
+      "L12": 0.03987591713666916,
+      "L13": 0.04232804290950298,
+      "L14": 0.0343459565192461,
+      "L15": 0.03323974274098873,
+      "L16": 0.03334260918200016,
+      "L17": 0.04218306764960289,
+      "L18": 0.047553651034832,
+      "L19": 0.06443518400192261,
+      "L20": 0.05382563918828964,
+      "L21": 0.06521311961114407,
+      "L22": 0.051774244755506516,
+      "L23": 0.04516691714525223,
+      "L24": 0.037134209647774696,
+      "L25": 0.037151867523789406,
+      "L26": 0.037538960576057434,
+      "L27": 0.24633958004415035
+    },
+    "unit_sparsities": {
+      "L00": 0.10000003419336484,
+      "L01": 0.7214581358666513,
+      "L02": 0.7291853875339198,
+      "L03": 0.7454679045690542,
+      "L04": 0.7456316907866662,
+      "L05": 0.7582211961933211,
+      "L06": 0.7520505547189579,
+      "L07": 0.760728830716857,
+      "L08": 0.7717505917161787,
+      "L09": 0.7815750079328606,
+      "L10": 0.7842842550838695,
+      "L11": 0.7863509875385701,
+      "L12": 0.8001418340773809,
+      "L13": 0.7979987435648087,
+      "L14": 0.8049748311189711,
+      "L15": 0.8059416271391369,
+      "L16": 0.8058517413312981,
+      "L17": 0.7981254299815629,
+      "L18": 0.793431706789161,
+      "L19": 0.7786777186460522,
+      "L20": 0.7879501470998556,
+      "L21": 0.7779978263277968,
+      "L22": 0.7897430120729932,
+      "L23": 0.7955176302698814,
+      "L24": 0.8025379982315192,
+      "L25": 0.8025225684756324,
+      "L26": 0.8021842678721879,
+      "L27": 0.6196983401514903
+    },
+    "per_projection": {
+      "L00.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 235930,
+        "actual_zeros": 235930,
+        "actual_nnz": 2123366,
+        "sparsity": 0.1000001695421007
+      },
+      "L00.k_proj": {
+        "numel": 393216,
+        "target_zeros": 39322,
+        "actual_zeros": 39322,
+        "actual_nnz": 353894,
+        "sparsity": 0.10000101725260417
+      },
+      "L00.v_proj": {
+        "numel": 393216,
+        "target_zeros": 39322,
+        "actual_zeros": 39322,
+        "actual_nnz": 353894,
+        "sparsity": 0.10000101725260417
+      },
+      "L00.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 235930,
+        "actual_zeros": 235930,
+        "actual_nnz": 2123366,
+        "sparsity": 0.1000001695421007
+      },
+      "L00.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 1376256,
+        "actual_zeros": 1376256,
+        "actual_nnz": 12386304,
+        "sparsity": 0.1
+      },
+      "L00.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 1376256,
+        "actual_zeros": 1376256,
+        "actual_nnz": 12386304,
+        "sparsity": 0.1
+      },
+      "L00.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 1376256,
+        "actual_zeros": 1376256,
+        "actual_nnz": 12386304,
+        "sparsity": 0.1
+      },
+      "L01.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1702133,
+        "actual_zeros": 1702133,
+        "actual_nnz": 657163,
+        "sparsity": 0.721458011203342
+      },
+      "L01.k_proj": {
+        "numel": 393216,
+        "target_zeros": 283689,
+        "actual_zeros": 283689,
+        "actual_nnz": 109527,
+        "sparsity": 0.7214584350585938
+      },
+      "L01.v_proj": {
+        "numel": 393216,
+        "target_zeros": 283689,
+        "actual_zeros": 283689,
+        "actual_nnz": 109527,
+        "sparsity": 0.7214584350585938
+      },
+      "L01.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1702133,
+        "actual_zeros": 1702133,
+        "actual_nnz": 657163,
+        "sparsity": 0.721458011203342
+      },
+      "L01.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 9929111,
+        "actual_zeros": 9929111,
+        "actual_nnz": 3833449,
+        "sparsity": 0.7214581444149926
+      },
+      "L01.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 9929111,
+        "actual_zeros": 9929111,
+        "actual_nnz": 3833449,
+        "sparsity": 0.7214581444149926
+      },
+      "L01.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 9929111,
+        "actual_zeros": 9929111,
+        "actual_nnz": 3833449,
+        "sparsity": 0.7214581444149926
+      },
+      "L02.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1720364,
+        "actual_zeros": 1720364,
+        "actual_nnz": 638932,
+        "sparsity": 0.7291853162977431
+      },
+      "L02.k_proj": {
+        "numel": 393216,
+        "target_zeros": 286727,
+        "actual_zeros": 286727,
+        "actual_nnz": 106489,
+        "sparsity": 0.7291844685872396
+      },
+      "L02.v_proj": {
+        "numel": 393216,
+        "target_zeros": 286727,
+        "actual_zeros": 286727,
+        "actual_nnz": 106489,
+        "sparsity": 0.7291844685872396
+      },
+      "L02.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1720364,
+        "actual_zeros": 1720364,
+        "actual_nnz": 638932,
+        "sparsity": 0.7291853162977431
+      },
+      "L02.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10035458,
+        "actual_zeros": 10035458,
+        "actual_nnz": 3727102,
+        "sparsity": 0.7291854131789435
+      },
+      "L02.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10035458,
+        "actual_zeros": 10035458,
+        "actual_nnz": 3727102,
+        "sparsity": 0.7291854131789435
+      },
+      "L02.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10035458,
+        "actual_zeros": 10035458,
+        "actual_nnz": 3727102,
+        "sparsity": 0.7291854131789435
+      },
+      "L03.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1758779,
+        "actual_zeros": 1758779,
+        "actual_nnz": 600517,
+        "sparsity": 0.7454677157931857
+      },
+      "L03.k_proj": {
+        "numel": 393216,
+        "target_zeros": 293130,
+        "actual_zeros": 293130,
+        "actual_nnz": 100086,
+        "sparsity": 0.7454681396484375
+      },
+      "L03.v_proj": {
+        "numel": 393216,
+        "target_zeros": 293130,
+        "actual_zeros": 293130,
+        "actual_nnz": 100086,
+        "sparsity": 0.7454681396484375
+      },
+      "L03.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1758779,
+        "actual_zeros": 1758779,
+        "actual_nnz": 600517,
+        "sparsity": 0.7454677157931857
+      },
+      "L03.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10259547,
+        "actual_zeros": 10259547,
+        "actual_nnz": 3503013,
+        "sparsity": 0.7454679216657366
+      },
+      "L03.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10259547,
+        "actual_zeros": 10259547,
+        "actual_nnz": 3503013,
+        "sparsity": 0.7454679216657366
+      },
+      "L03.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10259547,
+        "actual_zeros": 10259547,
+        "actual_nnz": 3503013,
+        "sparsity": 0.7454679216657366
+      },
+      "L04.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1759166,
+        "actual_zeros": 1759166,
+        "actual_nnz": 600130,
+        "sparsity": 0.7456317477756076
+      },
+      "L04.k_proj": {
+        "numel": 393216,
+        "target_zeros": 293194,
+        "actual_zeros": 293194,
+        "actual_nnz": 100022,
+        "sparsity": 0.7456309000651041
+      },
+      "L04.v_proj": {
+        "numel": 393216,
+        "target_zeros": 293194,
+        "actual_zeros": 293194,
+        "actual_nnz": 100022,
+        "sparsity": 0.7456309000651041
+      },
+      "L04.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1759166,
+        "actual_zeros": 1759166,
+        "actual_nnz": 600130,
+        "sparsity": 0.7456317477756076
+      },
+      "L04.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10261801,
+        "actual_zeros": 10261801,
+        "actual_nnz": 3500759,
+        "sparsity": 0.7456316993350074
+      },
+      "L04.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10261801,
+        "actual_zeros": 10261801,
+        "actual_nnz": 3500759,
+        "sparsity": 0.7456316993350074
+      },
+      "L04.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10261801,
+        "actual_zeros": 10261801,
+        "actual_nnz": 3500759,
+        "sparsity": 0.7456316993350074
+      },
+      "L05.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1788867,
+        "actual_zeros": 1788867,
+        "actual_nnz": 570429,
+        "sparsity": 0.7582206726074219
+      },
+      "L05.k_proj": {
+        "numel": 393216,
+        "target_zeros": 298145,
+        "actual_zeros": 298145,
+        "actual_nnz": 95071,
+        "sparsity": 0.7582219441731771
+      },
+      "L05.v_proj": {
+        "numel": 393216,
+        "target_zeros": 298145,
+        "actual_zeros": 298145,
+        "actual_nnz": 95071,
+        "sparsity": 0.7582219441731771
+      },
+      "L05.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1788868,
+        "actual_zeros": 1788868,
+        "actual_nnz": 570428,
+        "sparsity": 0.7582210964626737
+      },
+      "L05.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10435065,
+        "actual_zeros": 10435065,
+        "actual_nnz": 3327495,
+        "sparsity": 0.7582212175641742
+      },
+      "L05.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10435065,
+        "actual_zeros": 10435065,
+        "actual_nnz": 3327495,
+        "sparsity": 0.7582212175641742
+      },
+      "L05.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10435065,
+        "actual_zeros": 10435065,
+        "actual_nnz": 3327495,
+        "sparsity": 0.7582212175641742
+      },
+      "L06.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1774310,
+        "actual_zeros": 1774310,
+        "actual_nnz": 584986,
+        "sparsity": 0.7520506117078993
+      },
+      "L06.k_proj": {
+        "numel": 393216,
+        "target_zeros": 295718,
+        "actual_zeros": 295718,
+        "actual_nnz": 97498,
+        "sparsity": 0.7520497639973959
+      },
+      "L06.v_proj": {
+        "numel": 393216,
+        "target_zeros": 295718,
+        "actual_zeros": 295718,
+        "actual_nnz": 97498,
+        "sparsity": 0.7520497639973959
+      },
+      "L06.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1774310,
+        "actual_zeros": 1774310,
+        "actual_nnz": 584986,
+        "sparsity": 0.7520506117078993
+      },
+      "L06.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10350141,
+        "actual_zeros": 10350141,
+        "actual_nnz": 3412419,
+        "sparsity": 0.7520505632672991
+      },
+      "L06.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10350141,
+        "actual_zeros": 10350141,
+        "actual_nnz": 3412419,
+        "sparsity": 0.7520505632672991
+      },
+      "L06.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10350141,
+        "actual_zeros": 10350141,
+        "actual_nnz": 3412419,
+        "sparsity": 0.7520505632672991
+      },
+      "L07.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1794785,
+        "actual_zeros": 1794785,
+        "actual_nnz": 564511,
+        "sparsity": 0.7607290479871962
+      },
+      "L07.k_proj": {
+        "numel": 393216,
+        "target_zeros": 299131,
+        "actual_zeros": 299131,
+        "actual_nnz": 94085,
+        "sparsity": 0.7607294718424479
+      },
+      "L07.v_proj": {
+        "numel": 393216,
+        "target_zeros": 299131,
+        "actual_zeros": 299131,
+        "actual_nnz": 94085,
+        "sparsity": 0.7607294718424479
+      },
+      "L07.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1794784,
+        "actual_zeros": 1794784,
+        "actual_nnz": 564512,
+        "sparsity": 0.7607286241319444
+      },
+      "L07.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10469576,
+        "actual_zeros": 10469576,
+        "actual_nnz": 3292984,
+        "sparsity": 0.7607288178943452
+      },
+      "L07.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10469576,
+        "actual_zeros": 10469576,
+        "actual_nnz": 3292984,
+        "sparsity": 0.7607288178943452
+      },
+      "L07.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10469576,
+        "actual_zeros": 10469576,
+        "actual_nnz": 3292984,
+        "sparsity": 0.7607288178943452
+      },
+      "L08.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1820787,
+        "actual_zeros": 1820787,
+        "actual_nnz": 538509,
+        "sparsity": 0.7717501322428385
+      },
+      "L08.k_proj": {
+        "numel": 393216,
+        "target_zeros": 303465,
+        "actual_zeros": 303465,
+        "actual_nnz": 89751,
+        "sparsity": 0.7717514038085938
+      },
+      "L08.v_proj": {
+        "numel": 393216,
+        "target_zeros": 303465,
+        "actual_zeros": 303465,
+        "actual_nnz": 89751,
+        "sparsity": 0.7717514038085938
+      },
+      "L08.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1820788,
+        "actual_zeros": 1820788,
+        "actual_nnz": 538508,
+        "sparsity": 0.7717505560980903
+      },
+      "L08.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10621264,
+        "actual_zeros": 10621264,
+        "actual_nnz": 3141296,
+        "sparsity": 0.7717506045386905
+      },
+      "L08.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10621264,
+        "actual_zeros": 10621264,
+        "actual_nnz": 3141296,
+        "sparsity": 0.7717506045386905
+      },
+      "L08.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10621264,
+        "actual_zeros": 10621264,
+        "actual_nnz": 3141296,
+        "sparsity": 0.7717506045386905
+      },
+      "L09.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1843966,
+        "actual_zeros": 1843966,
+        "actual_nnz": 515330,
+        "sparsity": 0.7815746731228299
+      },
+      "L09.k_proj": {
+        "numel": 393216,
+        "target_zeros": 307328,
+        "actual_zeros": 307328,
+        "actual_nnz": 85888,
+        "sparsity": 0.7815755208333334
+      },
+      "L09.v_proj": {
+        "numel": 393216,
+        "target_zeros": 307328,
+        "actual_zeros": 307328,
+        "actual_nnz": 85888,
+        "sparsity": 0.7815755208333334
+      },
+      "L09.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1843967,
+        "actual_zeros": 1843967,
+        "actual_nnz": 515329,
+        "sparsity": 0.7815750969780816
+      },
+      "L09.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10756473,
+        "actual_zeros": 10756473,
+        "actual_nnz": 3006087,
+        "sparsity": 0.7815750122070313
+      },
+      "L09.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10756473,
+        "actual_zeros": 10756473,
+        "actual_nnz": 3006087,
+        "sparsity": 0.7815750122070313
+      },
+      "L09.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10756473,
+        "actual_zeros": 10756473,
+        "actual_nnz": 3006087,
+        "sparsity": 0.7815750122070313
+      },
+      "L10.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1850359,
+        "actual_zeros": 1850359,
+        "actual_nnz": 508937,
+        "sparsity": 0.7842843797471788
+      },
+      "L10.k_proj": {
+        "numel": 393216,
+        "target_zeros": 308393,
+        "actual_zeros": 308393,
+        "actual_nnz": 84823,
+        "sparsity": 0.7842839558919271
+      },
+      "L10.v_proj": {
+        "numel": 393216,
+        "target_zeros": 308393,
+        "actual_zeros": 308393,
+        "actual_nnz": 84823,
+        "sparsity": 0.7842839558919271
+      },
+      "L10.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1850359,
+        "actual_zeros": 1850359,
+        "actual_nnz": 508937,
+        "sparsity": 0.7842843797471788
+      },
+      "L10.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10793759,
+        "actual_zeros": 10793759,
+        "actual_nnz": 2968801,
+        "sparsity": 0.7842842465355283
+      },
+      "L10.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10793759,
+        "actual_zeros": 10793759,
+        "actual_nnz": 2968801,
+        "sparsity": 0.7842842465355283
+      },
+      "L10.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10793759,
+        "actual_zeros": 10793759,
+        "actual_nnz": 2968801,
+        "sparsity": 0.7842842465355283
+      },
+      "L11.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1855234,
+        "actual_zeros": 1855234,
+        "actual_nnz": 504062,
+        "sparsity": 0.7863506740993924
+      },
+      "L11.k_proj": {
+        "numel": 393216,
+        "target_zeros": 309205,
+        "actual_zeros": 309205,
+        "actual_nnz": 84011,
+        "sparsity": 0.7863489786783854
+      },
+      "L11.v_proj": {
+        "numel": 393216,
+        "target_zeros": 309206,
+        "actual_zeros": 309206,
+        "actual_nnz": 84010,
+        "sparsity": 0.7863515218098959
+      },
+      "L11.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1855235,
+        "actual_zeros": 1855235,
+        "actual_nnz": 504061,
+        "sparsity": 0.7863510979546441
+      },
+      "L11.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10822203,
+        "actual_zeros": 10822203,
+        "actual_nnz": 2940357,
+        "sparsity": 0.7863510131835938
+      },
+      "L11.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10822203,
+        "actual_zeros": 10822203,
+        "actual_nnz": 2940357,
+        "sparsity": 0.7863510131835938
+      },
+      "L11.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10822203,
+        "actual_zeros": 10822203,
+        "actual_nnz": 2940357,
+        "sparsity": 0.7863510131835938
+      },
+      "L12.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1887771,
+        "actual_zeros": 1887771,
+        "actual_nnz": 471525,
+        "sparsity": 0.8001416524251302
+      },
+      "L12.k_proj": {
+        "numel": 393216,
+        "target_zeros": 314629,
+        "actual_zeros": 314629,
+        "actual_nnz": 78587,
+        "sparsity": 0.8001429239908854
+      },
+      "L12.v_proj": {
+        "numel": 393216,
+        "target_zeros": 314629,
+        "actual_zeros": 314629,
+        "actual_nnz": 78587,
+        "sparsity": 0.8001429239908854
+      },
+      "L12.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1887771,
+        "actual_zeros": 1887771,
+        "actual_nnz": 471525,
+        "sparsity": 0.8001416524251302
+      },
+      "L12.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11012000,
+        "actual_zeros": 11012000,
+        "actual_nnz": 2750560,
+        "sparsity": 0.8001418340773809
+      },
+      "L12.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11012000,
+        "actual_zeros": 11012000,
+        "actual_nnz": 2750560,
+        "sparsity": 0.8001418340773809
+      },
+      "L12.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11012000,
+        "actual_zeros": 11012000,
+        "actual_nnz": 2750560,
+        "sparsity": 0.8001418340773809
+      },
+      "L13.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1882714,
+        "actual_zeros": 1882714,
+        "actual_nnz": 476582,
+        "sparsity": 0.7979982164171007
+      },
+      "L13.k_proj": {
+        "numel": 393216,
+        "target_zeros": 313786,
+        "actual_zeros": 313786,
+        "actual_nnz": 79430,
+        "sparsity": 0.7979990641276041
+      },
+      "L13.v_proj": {
+        "numel": 393216,
+        "target_zeros": 313786,
+        "actual_zeros": 313786,
+        "actual_nnz": 79430,
+        "sparsity": 0.7979990641276041
+      },
+      "L13.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1882715,
+        "actual_zeros": 1882715,
+        "actual_nnz": 476581,
+        "sparsity": 0.7979986402723525
+      },
+      "L13.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10982506,
+        "actual_zeros": 10982506,
+        "actual_nnz": 2780054,
+        "sparsity": 0.7979987734840029
+      },
+      "L13.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10982506,
+        "actual_zeros": 10982506,
+        "actual_nnz": 2780054,
+        "sparsity": 0.7979987734840029
+      },
+      "L13.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10982506,
+        "actual_zeros": 10982506,
+        "actual_nnz": 2780054,
+        "sparsity": 0.7979987734840029
+      },
+      "L14.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1899175,
+        "actual_zeros": 1899175,
+        "actual_nnz": 460121,
+        "sparsity": 0.8049752977159288
+      },
+      "L14.k_proj": {
+        "numel": 393216,
+        "target_zeros": 316529,
+        "actual_zeros": 316529,
+        "actual_nnz": 76687,
+        "sparsity": 0.8049748738606771
+      },
+      "L14.v_proj": {
+        "numel": 393216,
+        "target_zeros": 316529,
+        "actual_zeros": 316529,
+        "actual_nnz": 76687,
+        "sparsity": 0.8049748738606771
+      },
+      "L14.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1899174,
+        "actual_zeros": 1899174,
+        "actual_nnz": 460122,
+        "sparsity": 0.8049748738606771
+      },
+      "L14.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11078514,
+        "actual_zeros": 11078514,
+        "actual_nnz": 2684046,
+        "sparsity": 0.8049748011997768
+      },
+      "L14.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11078514,
+        "actual_zeros": 11078514,
+        "actual_nnz": 2684046,
+        "sparsity": 0.8049748011997768
+      },
+      "L14.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11078514,
+        "actual_zeros": 11078514,
+        "actual_nnz": 2684046,
+        "sparsity": 0.8049748011997768
+      },
+      "L15.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1901455,
+        "actual_zeros": 1901455,
+        "actual_nnz": 457841,
+        "sparsity": 0.8059416876898872
+      },
+      "L15.k_proj": {
+        "numel": 393216,
+        "target_zeros": 316909,
+        "actual_zeros": 316909,
+        "actual_nnz": 76307,
+        "sparsity": 0.8059412638346354
+      },
+      "L15.v_proj": {
+        "numel": 393216,
+        "target_zeros": 316909,
+        "actual_zeros": 316909,
+        "actual_nnz": 76307,
+        "sparsity": 0.8059412638346354
+      },
+      "L15.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1901455,
+        "actual_zeros": 1901455,
+        "actual_nnz": 457841,
+        "sparsity": 0.8059416876898872
+      },
+      "L15.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11091820,
+        "actual_zeros": 11091820,
+        "actual_nnz": 2670740,
+        "sparsity": 0.8059416271391369
+      },
+      "L15.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11091820,
+        "actual_zeros": 11091820,
+        "actual_nnz": 2670740,
+        "sparsity": 0.8059416271391369
+      },
+      "L15.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11091820,
+        "actual_zeros": 11091820,
+        "actual_nnz": 2670740,
+        "sparsity": 0.8059416271391369
+      },
+      "L16.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1901242,
+        "actual_zeros": 1901242,
+        "actual_nnz": 458054,
+        "sparsity": 0.8058514065212674
+      },
+      "L16.k_proj": {
+        "numel": 393216,
+        "target_zeros": 316874,
+        "actual_zeros": 316874,
+        "actual_nnz": 76342,
+        "sparsity": 0.8058522542317709
+      },
+      "L16.v_proj": {
+        "numel": 393216,
+        "target_zeros": 316874,
+        "actual_zeros": 316874,
+        "actual_nnz": 76342,
+        "sparsity": 0.8058522542317709
+      },
+      "L16.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1901243,
+        "actual_zeros": 1901243,
+        "actual_nnz": 458053,
+        "sparsity": 0.8058518303765191
+      },
+      "L16.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11090583,
+        "actual_zeros": 11090583,
+        "actual_nnz": 2671977,
+        "sparsity": 0.8058517456054688
+      },
+      "L16.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11090583,
+        "actual_zeros": 11090583,
+        "actual_nnz": 2671977,
+        "sparsity": 0.8058517456054688
+      },
+      "L16.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11090583,
+        "actual_zeros": 11090583,
+        "actual_nnz": 2671977,
+        "sparsity": 0.8058517456054688
+      },
+      "L17.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1883014,
+        "actual_zeros": 1883014,
+        "actual_nnz": 476282,
+        "sparsity": 0.7981253729926215
+      },
+      "L17.k_proj": {
+        "numel": 393216,
+        "target_zeros": 313836,
+        "actual_zeros": 313836,
+        "actual_nnz": 79380,
+        "sparsity": 0.798126220703125
+      },
+      "L17.v_proj": {
+        "numel": 393216,
+        "target_zeros": 313836,
+        "actual_zeros": 313836,
+        "actual_nnz": 79380,
+        "sparsity": 0.798126220703125
+      },
+      "L17.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1883014,
+        "actual_zeros": 1883014,
+        "actual_nnz": 476282,
+        "sparsity": 0.7981253729926215
+      },
+      "L17.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10984249,
+        "actual_zeros": 10984249,
+        "actual_nnz": 2778311,
+        "sparsity": 0.7981254214332217
+      },
+      "L17.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10984249,
+        "actual_zeros": 10984249,
+        "actual_nnz": 2778311,
+        "sparsity": 0.7981254214332217
+      },
+      "L17.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10984249,
+        "actual_zeros": 10984249,
+        "actual_nnz": 2778311,
+        "sparsity": 0.7981254214332217
+      },
+      "L18.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1871941,
+        "actual_zeros": 1871941,
+        "actual_nnz": 487355,
+        "sparsity": 0.7934320237901475
+      },
+      "L18.k_proj": {
+        "numel": 393216,
+        "target_zeros": 311991,
+        "actual_zeros": 311991,
+        "actual_nnz": 81225,
+        "sparsity": 0.7934341430664062
+      },
+      "L18.v_proj": {
+        "numel": 393216,
+        "target_zeros": 311990,
+        "actual_zeros": 311990,
+        "actual_nnz": 81226,
+        "sparsity": 0.7934315999348959
+      },
+      "L18.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1871940,
+        "actual_zeros": 1871940,
+        "actual_nnz": 487356,
+        "sparsity": 0.7934315999348959
+      },
+      "L18.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10919651,
+        "actual_zeros": 10919651,
+        "actual_nnz": 2842909,
+        "sparsity": 0.7934316725957962
+      },
+      "L18.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10919651,
+        "actual_zeros": 10919651,
+        "actual_nnz": 2842909,
+        "sparsity": 0.7934316725957962
+      },
+      "L18.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10919651,
+        "actual_zeros": 10919651,
+        "actual_nnz": 2842909,
+        "sparsity": 0.7934316725957962
+      },
+      "L19.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1837130,
+        "actual_zeros": 1837130,
+        "actual_nnz": 522166,
+        "sparsity": 0.7786771986219618
+      },
+      "L19.k_proj": {
+        "numel": 393216,
+        "target_zeros": 306189,
+        "actual_zeros": 306189,
+        "actual_nnz": 87027,
+        "sparsity": 0.7786788940429688
+      },
+      "L19.v_proj": {
+        "numel": 393216,
+        "target_zeros": 306189,
+        "actual_zeros": 306189,
+        "actual_nnz": 87027,
+        "sparsity": 0.7786788940429688
+      },
+      "L19.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1837131,
+        "actual_zeros": 1837131,
+        "actual_nnz": 522165,
+        "sparsity": 0.7786776224772135
+      },
+      "L19.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10716599,
+        "actual_zeros": 10716599,
+        "actual_nnz": 3045961,
+        "sparsity": 0.778677731468564
+      },
+      "L19.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10716599,
+        "actual_zeros": 10716599,
+        "actual_nnz": 3045961,
+        "sparsity": 0.778677731468564
+      },
+      "L19.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10716599,
+        "actual_zeros": 10716599,
+        "actual_nnz": 3045961,
+        "sparsity": 0.778677731468564
+      },
+      "L20.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1859007,
+        "actual_zeros": 1859007,
+        "actual_nnz": 500289,
+        "sparsity": 0.7879498799641927
+      },
+      "L20.k_proj": {
+        "numel": 393216,
+        "target_zeros": 309835,
+        "actual_zeros": 309835,
+        "actual_nnz": 83381,
+        "sparsity": 0.7879511515299479
+      },
+      "L20.v_proj": {
+        "numel": 393216,
+        "target_zeros": 309835,
+        "actual_zeros": 309835,
+        "actual_nnz": 83381,
+        "sparsity": 0.7879511515299479
+      },
+      "L20.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1859008,
+        "actual_zeros": 1859008,
+        "actual_nnz": 500288,
+        "sparsity": 0.7879503038194444
+      },
+      "L20.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10844211,
+        "actual_zeros": 10844211,
+        "actual_nnz": 2918349,
+        "sparsity": 0.7879501342773437
+      },
+      "L20.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10844211,
+        "actual_zeros": 10844211,
+        "actual_nnz": 2918349,
+        "sparsity": 0.7879501342773437
+      },
+      "L20.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10844211,
+        "actual_zeros": 10844211,
+        "actual_nnz": 2918349,
+        "sparsity": 0.7879501342773437
+      },
+      "L21.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1835527,
+        "actual_zeros": 1835527,
+        "actual_nnz": 523769,
+        "sparsity": 0.7779977586534288
+      },
+      "L21.k_proj": {
+        "numel": 393216,
+        "target_zeros": 305921,
+        "actual_zeros": 305921,
+        "actual_nnz": 87295,
+        "sparsity": 0.7779973347981771
+      },
+      "L21.v_proj": {
+        "numel": 393216,
+        "target_zeros": 305921,
+        "actual_zeros": 305921,
+        "actual_nnz": 87295,
+        "sparsity": 0.7779973347981771
+      },
+      "L21.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1835527,
+        "actual_zeros": 1835527,
+        "actual_nnz": 523769,
+        "sparsity": 0.7779977586534288
+      },
+      "L21.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10707242,
+        "actual_zeros": 10707242,
+        "actual_nnz": 3055318,
+        "sparsity": 0.7779978434244792
+      },
+      "L21.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10707242,
+        "actual_zeros": 10707242,
+        "actual_nnz": 3055318,
+        "sparsity": 0.7779978434244792
+      },
+      "L21.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10707242,
+        "actual_zeros": 10707242,
+        "actual_nnz": 3055318,
+        "sparsity": 0.7779978434244792
+      },
+      "L22.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1863237,
+        "actual_zeros": 1863237,
+        "actual_nnz": 496059,
+        "sparsity": 0.7897427876790365
+      },
+      "L22.k_proj": {
+        "numel": 393216,
+        "target_zeros": 310539,
+        "actual_zeros": 310539,
+        "actual_nnz": 82677,
+        "sparsity": 0.7897415161132812
+      },
+      "L22.v_proj": {
+        "numel": 393216,
+        "target_zeros": 310539,
+        "actual_zeros": 310539,
+        "actual_nnz": 82677,
+        "sparsity": 0.7897415161132812
+      },
+      "L22.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1863238,
+        "actual_zeros": 1863238,
+        "actual_nnz": 496058,
+        "sparsity": 0.7897432115342882
+      },
+      "L22.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10868886,
+        "actual_zeros": 10868886,
+        "actual_nnz": 2893674,
+        "sparsity": 0.7897430419921875
+      },
+      "L22.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10868886,
+        "actual_zeros": 10868886,
+        "actual_nnz": 2893674,
+        "sparsity": 0.7897430419921875
+      },
+      "L22.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10868886,
+        "actual_zeros": 10868886,
+        "actual_nnz": 2893674,
+        "sparsity": 0.7897430419921875
+      },
+      "L23.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1876862,
+        "actual_zeros": 1876862,
+        "actual_nnz": 482434,
+        "sparsity": 0.795517815483941
+      },
+      "L23.k_proj": {
+        "numel": 393216,
+        "target_zeros": 312810,
+        "actual_zeros": 312810,
+        "actual_nnz": 80406,
+        "sparsity": 0.7955169677734375
+      },
+      "L23.v_proj": {
+        "numel": 393216,
+        "target_zeros": 312810,
+        "actual_zeros": 312810,
+        "actual_nnz": 80406,
+        "sparsity": 0.7955169677734375
+      },
+      "L23.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1876862,
+        "actual_zeros": 1876862,
+        "actual_nnz": 482434,
+        "sparsity": 0.795517815483941
+      },
+      "L23.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 10948359,
+        "actual_zeros": 10948359,
+        "actual_nnz": 2814201,
+        "sparsity": 0.7955176217215402
+      },
+      "L23.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 10948359,
+        "actual_zeros": 10948359,
+        "actual_nnz": 2814201,
+        "sparsity": 0.7955176217215402
+      },
+      "L23.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 10948359,
+        "actual_zeros": 10948359,
+        "actual_nnz": 2814201,
+        "sparsity": 0.7955176217215402
+      },
+      "L24.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1893425,
+        "actual_zeros": 1893425,
+        "actual_nnz": 465871,
+        "sparsity": 0.8025381300184462
+      },
+      "L24.k_proj": {
+        "numel": 393216,
+        "target_zeros": 315571,
+        "actual_zeros": 315571,
+        "actual_nnz": 77645,
+        "sparsity": 0.8025385538736979
+      },
+      "L24.v_proj": {
+        "numel": 393216,
+        "target_zeros": 315571,
+        "actual_zeros": 315571,
+        "actual_nnz": 77645,
+        "sparsity": 0.8025385538736979
+      },
+      "L24.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1893425,
+        "actual_zeros": 1893425,
+        "actual_nnz": 465871,
+        "sparsity": 0.8025381300184462
+      },
+      "L24.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044977,
+        "actual_zeros": 11044977,
+        "actual_nnz": 2717583,
+        "sparsity": 0.8025379725864955
+      },
+      "L24.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044977,
+        "actual_zeros": 11044977,
+        "actual_nnz": 2717583,
+        "sparsity": 0.8025379725864955
+      },
+      "L24.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044977,
+        "actual_zeros": 11044977,
+        "actual_nnz": 2717583,
+        "sparsity": 0.8025379725864955
+      },
+      "L25.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1893388,
+        "actual_zeros": 1893388,
+        "actual_nnz": 465908,
+        "sparsity": 0.8025224473741319
+      },
+      "L25.k_proj": {
+        "numel": 393216,
+        "target_zeros": 315565,
+        "actual_zeros": 315565,
+        "actual_nnz": 77651,
+        "sparsity": 0.8025232950846354
+      },
+      "L25.v_proj": {
+        "numel": 393216,
+        "target_zeros": 315565,
+        "actual_zeros": 315565,
+        "actual_nnz": 77651,
+        "sparsity": 0.8025232950846354
+      },
+      "L25.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1893388,
+        "actual_zeros": 1893388,
+        "actual_nnz": 465908,
+        "sparsity": 0.8025224473741319
+      },
+      "L25.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044765,
+        "actual_zeros": 11044765,
+        "actual_nnz": 2717795,
+        "sparsity": 0.8025225684756324
+      },
+      "L25.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044765,
+        "actual_zeros": 11044765,
+        "actual_nnz": 2717795,
+        "sparsity": 0.8025225684756324
+      },
+      "L25.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11044765,
+        "actual_zeros": 11044765,
+        "actual_nnz": 2717795,
+        "sparsity": 0.8025225684756324
+      },
+      "L26.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1892590,
+        "actual_zeros": 1892590,
+        "actual_nnz": 466706,
+        "sparsity": 0.8021842108832465
+      },
+      "L26.k_proj": {
+        "numel": 393216,
+        "target_zeros": 315432,
+        "actual_zeros": 315432,
+        "actual_nnz": 77784,
+        "sparsity": 0.80218505859375
+      },
+      "L26.v_proj": {
+        "numel": 393216,
+        "target_zeros": 315432,
+        "actual_zeros": 315432,
+        "actual_nnz": 77784,
+        "sparsity": 0.80218505859375
+      },
+      "L26.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1892590,
+        "actual_zeros": 1892590,
+        "actual_nnz": 466706,
+        "sparsity": 0.8021842108832465
+      },
+      "L26.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 11040109,
+        "actual_zeros": 11040109,
+        "actual_nnz": 2722451,
+        "sparsity": 0.8021842593238467
+      },
+      "L26.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 11040109,
+        "actual_zeros": 11040109,
+        "actual_nnz": 2722451,
+        "sparsity": 0.8021842593238467
+      },
+      "L26.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 11040109,
+        "actual_zeros": 11040109,
+        "actual_nnz": 2722451,
+        "sparsity": 0.8021842593238467
+      },
+      "L27.q_proj": {
+        "numel": 2359296,
+        "target_zeros": 1462051,
+        "actual_zeros": 1462051,
+        "actual_nnz": 897245,
+        "sparsity": 0.619697994656033
+      },
+      "L27.k_proj": {
+        "numel": 393216,
+        "target_zeros": 243675,
+        "actual_zeros": 243675,
+        "actual_nnz": 149541,
+        "sparsity": 0.6196975708007812
+      },
+      "L27.v_proj": {
+        "numel": 393216,
+        "target_zeros": 243675,
+        "actual_zeros": 243675,
+        "actual_nnz": 149541,
+        "sparsity": 0.6196975708007812
+      },
+      "L27.o_proj": {
+        "numel": 2359296,
+        "target_zeros": 1462052,
+        "actual_zeros": 1462052,
+        "actual_nnz": 897244,
+        "sparsity": 0.6196984185112847
+      },
+      "L27.gate_proj": {
+        "numel": 13762560,
+        "target_zeros": 8528636,
+        "actual_zeros": 8528636,
+        "actual_nnz": 5233924,
+        "sparsity": 0.6196983700706845
+      },
+      "L27.up_proj": {
+        "numel": 13762560,
+        "target_zeros": 8528636,
+        "actual_zeros": 8528636,
+        "actual_nnz": 5233924,
+        "sparsity": 0.6196983700706845
+      },
+      "L27.down_proj": {
+        "numel": 13762560,
+        "target_zeros": 8528636,
+        "actual_zeros": 8528636,
+        "actual_nnz": 5233924,
+        "sparsity": 0.6196983700706845
+      }
+    }
+  }
+}

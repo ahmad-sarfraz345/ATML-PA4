@@ -1,0 +1,11 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795898752.558864     285 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[teacher pool] 100 responses | used math=3482 short=1136
+[teacher pool] 200 responses | used math=7109 short=2332
+[teacher pool] 300 responses | used math=10826 short=3599
+[teacher pool] 400 responses | used math=14170 short=4696
+[teacher pool] 500 responses | used math=17758 short=5946
+[teacher pool] 600 responses | used math=21234 short=7083
+[teacher pool] 700 responses | used math=25265 short=8407
+[teacher pool] 800 responses | used math=28748 short=9557
+[pool] 839 responses, 40101 tokens, 1455.8s

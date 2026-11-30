@@ -1,0 +1,10 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795902698.286299     365 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[bank student_off_policy_s6305] 40/120
+[bank student_off_policy_s6305] 80/120
+[bank student_off_policy_s6305] 120/120
+[student_banks] student_off_policy_s6305: 368.3s
+[bank student_on_policy_s6305] 40/120
+[bank student_on_policy_s6305] 80/120
+[bank student_on_policy_s6305] 120/120
+[student_banks] student_on_policy_s6305: 378.3s

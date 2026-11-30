@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & Exact & Ref.-ans. & Post-prefill & Evid. & $K$ & $V$ & Packed & \% of & Live & Score+ & Decode & Peak \\
+Cache policy (matched INT4 bytes) & match \% & NLL & KL & kept \% & err. & err. & MiB & FP16 & MiB & pack ms & ms & GiB \\
+\midrule
+FP16 full cache (reference) & 100.0 & 0.0010 & 0.0000 & -- & -- & -- & 107.2 & 100.0 & 108.3 & 1 & 225 & 5.10 \\
+C2 sink+recent eviction & 33.3 & 1.8368 & 2.1115 & 33.3 & -- & -- & 30.7 & 28.7 & 31.8 & 7 & 184 & 4.70 \\
+C2 question-aware eviction & 98.3 & 0.0118 & 0.0006 & 93.2 & -- & -- & 30.7 & 28.7 & 31.8 & 96 & 181 & 4.70 \\
+C3 token-wise INT4 & 92.8 & 0.0483 & 0.2099 & -- & 0.073 & 0.100 & 30.7 & 28.7 & 31.8 & 51 & 226 & 5.10 \\
+C3 channel-K/token-V INT4 & 100.0 & 0.0011 & 0.0013 & -- & 0.007 & 0.100 & 30.7 & 28.7 & 31.8 & 54 & 226 & 5.10 \\
+C4 hybrid FP16 + INT2 & 97.2 & 0.0188 & 0.0012 & 86.2 & 0.032 & 0.460 & 29.6 & 27.5 & 30.8 & 161 & 225 & 5.11 \\
+\bottomrule
+\end{tabular}

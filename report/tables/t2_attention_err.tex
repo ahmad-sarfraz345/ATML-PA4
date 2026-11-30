@@ -1,0 +1,17 @@
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Max abs. error vs FP32 dense, all $L$} & \multicolumn{4}{c}{$L = 8192$ (10 timed reps)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}
+dtype & Operator & output & $\nabla Q,K,V$ & fwd ms & fwd+bwd ms & fwd MiB & fwd+bwd MiB \\
+\midrule
+FP32 & Dense & 0 & 0 & 200.3 & 454.8 & 8,400 & 8,432 \\
+FP32 & Tiled 64$\times$64 & $6.6\times10^{-7}$ & $1.8\times10^{-5}$ & 2976.8 & 10942.8 & 177 & 4,695 \\
+FP32 & SDPA auto & $9.5\times10^{-7}$ & $1.8\times10^{-5}$ & 26.5 & 109.1 & 160 & 241 \\
+FP32 & SDPA math & $7.2\times10^{-7}$ & $1.4\times10^{-5}$ & 132.0 & 277.4 & 5,024 & 8,400 \\
+\midrule
+FP16 & Dense & $2.6\times10^{-3}$ & $2.7\times10^{-3}$ & 170.7 & 373.0 & 8,432 & 8,448 \\
+FP16 & Tiled 64$\times$64 & $2.3\times10^{-3}$ & $4.3\times10^{-3}$ & 3234.1 & 11944.6 & 193 & 5,727 \\
+FP16 & SDPA auto & $1.6\times10^{-3}$ & $3.0\times10^{-3}$ & 5.3 & 27.6 & 184 & 233 \\
+FP16 & SDPA math & $1.6\times10^{-3}$ & $2.6\times10^{-3}$ & 141.8 & 284.0 & 5,104 & 8,424 \\
+\bottomrule
+\end{tabular}

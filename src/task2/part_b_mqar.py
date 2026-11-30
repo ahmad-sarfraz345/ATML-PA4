@@ -249,7 +249,7 @@ class MQARAttention(nn.Module):
         self.o_proj = nn.Linear(d_model, d_model, bias=False)
 
         if attn_mode == "gated_linear":
-            # Selective forget (alpha) and input write (beta) gates (~0.51% params, identical state size)
+            # Selective forget (alpha) and input write (beta) gates (~0.47% params, identical state size)
             self.gate_alpha = nn.Linear(d_model, n_heads, bias=True)
             self.gate_beta = nn.Linear(d_model, n_heads, bias=True)
             # Forget-gate bias B3_FORGET_BIAS_INIT = 10 -> sigmoid(10) ~= 0.99995 retention per token

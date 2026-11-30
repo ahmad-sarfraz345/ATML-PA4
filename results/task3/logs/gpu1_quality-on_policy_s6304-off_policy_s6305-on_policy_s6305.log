@@ -1,0 +1,8 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795903459.776488     435 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[answer quality] on_policy_s6304 rep 0 done
+[answer quality] on_policy_s6304 rep 1 done
+[answer quality] off_policy_s6305 rep 0 done
+[answer quality] off_policy_s6305 rep 1 done
+[answer quality] on_policy_s6305 rep 0 done
+[answer quality] on_policy_s6305 rep 1 done

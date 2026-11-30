@@ -1,0 +1,80 @@
+[
+  {
+    "order": 0,
+    "source_row_index": 1,
+    "gold_label": 3,
+    "activity_label": "Clean and jerk",
+    "query": "Clean and jerk: A lady walks to a barbell. She bends down and grabs the pole. The lady",
+    "choices": [
+      "swings and lands in her arms.",
+      "pulls the barbell forward.",
+      "pulls a rope attached to the barbell.",
+      "stands and lifts the weight over her head."
+    ]
+  },
+  {
+    "order": 1,
+    "source_row_index": 7,
+    "gold_label": 0,
+    "activity_label": "Sumo",
+    "query": "Sumo: A cartoon animation video is shown with people wandering around and rockets being shot. Two men",
+    "choices": [
+      "fight robots of evil and ends with a to be continued.",
+      "are then shown in closeups shooting a shot put.",
+      "push a child in a speedboat in the water.",
+      "look in the cameraman's eye and smile."
+    ]
+  },
+  {
+    "order": 2,
+    "source_row_index": 11,
+    "gold_label": 3,
+    "activity_label": "Sharpening knives",
+    "query": "Sharpening knives: The stone particles stick to the wet piece of wood. He then takes the knife and sharpens it against the wood piece. He",
+    "choices": [
+      "then cuts off the excess hair of the wood.",
+      "scrapes the wood with a broom in the cutting tool used in sharpening the instrument.",
+      "writes on the board again.",
+      "then notices a little black and green poisonous frog sitting next to him."
+    ]
+  },
+  {
+    "order": 10,
+    "source_row_index": 55,
+    "gold_label": 1,
+    "activity_label": "Running a marathon",
+    "query": "Running a marathon: A camera pans away from a road and shows a person's feet moving around. Several shots",
+    "choices": [
+      "are shown of people riding up a mountain on skis while being pulled down by a rope.",
+      "are shown of people tying their shoes, hitting a button, and checking a watch.",
+      "are shown of people wake boarding.",
+      "are then shown of people riding on snowboards over mountains."
+    ]
+  },
+  {
+    "order": 25,
+    "source_row_index": 118,
+    "gold_label": 2,
+    "activity_label": "Ice fishing",
+    "query": "Ice fishing: Several people are seen drilling holes into the ice while looking down and speaking to the camera. Many pictures are shown of the people fishing as well as pulling fish out of a hole. More people",
+    "choices": [
+      "are seen swimming around in the lake and the men speak to the camera.",
+      "are seen having their pictures taken and speaking to the camera while water flows all around them.",
+      "sit by the holes and continue to pull out fish.",
+      "are seen drilling holes as well as swimming around in the water."
+    ]
+  },
+  {
+    "order": 50,
+    "source_row_index": 242,
+    "gold_label": 3,
+    "activity_label": "Assembling bicycle",
+    "query": "Assembling bicycle: People are working in a bike shop fixing a bike. They put the wheels back onto the bike. The",
+    "choices": [
+      "bike then drives away from the shop with the trailer attached to it.",
+      "bike gets down on one knee, the people then fasten the seat with safety bars.",
+      "leather is cleaned, then painted red.",
+      "put the seat on the bike."
+    ]
+  }
+]

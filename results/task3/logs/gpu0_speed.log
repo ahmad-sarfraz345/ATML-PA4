@@ -1,0 +1,17 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795907460.220974     484 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[speed] step costs done
+[main_eos_aware] 20/240 prompt-reps
+[main_eos_aware] 40/240 prompt-reps
+[main_eos_aware] 60/240 prompt-reps
+[main_eos_aware] 80/240 prompt-reps
+[main_eos_aware] 100/240 prompt-reps
+[main_eos_aware] 120/240 prompt-reps
+[main_eos_aware] 140/240 prompt-reps
+[main_eos_aware] 160/240 prompt-reps
+[main_eos_aware] 180/240 prompt-reps
+[main_eos_aware] 200/240 prompt-reps
+[main_eos_aware] 220/240 prompt-reps
+[main_eos_aware] 240/240 prompt-reps
+[fixed64_ignore_eos] 20/48 prompt-reps
+[fixed64_ignore_eos] 40/48 prompt-reps

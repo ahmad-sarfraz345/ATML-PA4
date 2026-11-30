@@ -1,0 +1,20 @@
+{
+  "n_rows": 120505,
+  "wall_s": 207.61446255900046,
+  "banks": [
+    "teacher",
+    "original_draft",
+    "exact_spec_original_gamma4",
+    "student_off_policy_s6304",
+    "student_off_policy_s6305",
+    "student_on_policy_s6304",
+    "student_on_policy_s6305"
+  ],
+  "drafts": [
+    "original",
+    "off_policy_s6304",
+    "off_policy_s6305",
+    "on_policy_s6304",
+    "on_policy_s6305"
+  ]
+}

@@ -1,0 +1,2148 @@
+{
+  "condition": "q1_uniform_int4",
+  "category": "Q1_uniform_ptq",
+  "compression_time_s": 0.8703625560001456,
+  "eval_time_s": 212.35010044499995,
+  "wikitext2": {
+    "num_windows": 437,
+    "n_scored_tokens": 50000,
+    "total_nll": 146950.2287120819,
+    "mean_nll": 2.939004574241638,
+    "perplexity": 18.8970263600812
+  },
+  "c4_val": {
+    "num_windows": 177,
+    "n_scored_tokens": 50000,
+    "total_nll": 140857.65398406982,
+    "mean_nll": 2.8171530796813964,
+    "perplexity": 16.729156238418835
+  },
+  "hellaswag": {
+    "num_examples": 2000,
+    "prompt_format": "lm-eval hellaswag zero-shot v1: query = preprocess(activity_label + \": \" + ctx_a + \" \" + capitalize(ctx_b)); continuation = \" \" + preprocess(ending); acc_norm = argmax(sum_logprob / len(preprocess(ending)))",
+    "bpe_boundary_fallbacks": 0,
+    "acc": 0.489,
+    "acc_norm": 0.6685,
+    "raw_correct": 978,
+    "norm_correct": 1337
+  },
+  "calibration_layer_error": {
+    "num_sequences": 32,
+    "per_layer_mse": [
+      0.0048869560317446785,
+      0.5040758599837621,
+      4.942355950673421,
+      5.015426556269328,
+      5.033666809399922,
+      5.052525281906128,
+      5.056625763575236,
+      5.060569127400716,
+      5.067534844080607,
+      5.067374746004741,
+      5.07099183400472,
+      5.074976046880086,
+      5.069966276486714,
+      5.07623553276062,
+      5.0726059675216675,
+      5.076516270637512,
+      5.081415136655171,
+      5.097486933072408,
+      5.112648129463196,
+      5.144948482513428,
+      5.185311396916707,
+      5.256469488143921,
+      5.344165523846944,
+      5.472510417302449,
+      5.645994464556376,
+      5.911339521408081,
+      2.8430678447087607,
+      3.981020212173462
+    ],
+    "per_layer_rel_l2": [
+      0.1427318081923359,
+      0.11496167777326917,
+      0.1752206128423681,
+      0.17318684108987917,
+      0.17161961152741026,
+      0.16980480122736896,
+      0.16973681822056796,
+      0.16967659829640386,
+      0.16974050517513806,
+      0.1696300456408666,
+      0.16964717744457075,
+      0.16961469538675877,
+      0.16951318053847328,
+      0.16954986687337958,
+      0.169537728671388,
+      0.16959028448407334,
+      0.16962620198666115,
+      0.169739159369153,
+      0.16972163051291655,
+      0.1698523575227072,
+      0.17007605793193178,
+      0.1698472853582211,
+      0.16969816123789594,
+      0.16911601894488568,
+      0.1685759037781318,
+      0.1680256417704001,
+      0.22447157266152898,
+      0.2340168281704773
+    ],
+    "mean_layer_rel_l2": 0.17130460973675582,
+    "final_layer_rel_l2": 0.2340168281704773,
+    "final_layer_mse": 3.981020212173462
+  },
+  "storage": {
+    "method": "q1_uniform_int4",
+    "bits": 4,
+    "group_size": 128,
+    "zero_point_dtype": "float16",
+    "scale_dtype": "float16",
+    "eligible_packed_q_bytes": 655097856,
+    "eligible_scale_bytes": 20471808,
+    "eligible_zp_bytes": 20471808,
+    "extra_channel_scale_bytes": 0,
+    "eligible_total_bytes": 696041472,
+    "excluded_fp16_bytes": 467037184,
+    "total_packed_bytes": 1163078656,
+    "nominal_bits_per_eligible_weight": 4.0,
+    "effective_bits_per_eligible_weight": 4.25,
+    "compression_ratio_vs_dense": 2.654531223724907
+  },
+  "runtime_resources": {
+    "execution_mode": "dense_fp16_cuda",
+    "prefill_512": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 124.73754649986404,
+      "std_ms": 1.4505049739340687,
+      "median_ms": 124.59557199986193,
+      "tokens_per_sec": 4104.618171246121,
+      "all_ms": [
+        126.1814909998975,
+        124.37892099978853,
+        126.32593799980896,
+        124.60912000005919,
+        124.64185599992561,
+        122.35742399980154,
+        124.58202399966467,
+        123.11881899995569,
+        124.10486499993567,
+        127.07500699980301
+      ]
+    },
+    "prefill_2048": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 775.38970290002,
+      "std_ms": 2.108640951001745,
+      "median_ms": 775.6204914999216,
+      "tokens_per_sec": 2641.252511273125,
+      "all_ms": [
+        774.2578719999074,
+        775.0163180003256,
+        779.0179550001994,
+        776.3477809999131,
+        775.8695549996446,
+        776.3434510002298,
+        774.54145899992,
+        776.3940590002676,
+        770.7371509995937,
+        775.3714280001986
+      ]
+    },
+    "decode_64": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 2035.7207154000207,
+      "std_ms": 27.621577496123578,
+      "median_ms": 2033.5930069998085,
+      "tokens_per_sec": 31.438497194554486,
+      "all_ms": [
+        2032.8732429998126,
+        2072.8496390001965,
+        2036.8151229999967,
+        2000.45834499997,
+        2010.9270779998951,
+        2061.5615619999517,
+        2080.1129040000887,
+        2034.3127709998043,
+        2015.3446910003368,
+        2011.9517980001547
+      ]
+    },
+    "peak_allocated_bytes": 3793796608,
+    "peak_reserved_bytes": 11137974272,
+    "peak_allocated_by_op_bytes": {
+      "prefill_512": 3278552576,
+      "prefill_2048": 3793796608,
+      "decode_64": 3623052288
+    }
+  },
+  "compression_meta": {
+    "bits": 4,
+    "achieved_sparsity": 0.0,
+    "per_projection": {
+      "L00.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L00.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L00.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L00.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L00.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L00.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L00.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L01.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L01.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L01.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L01.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L01.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L01.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L01.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L02.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L02.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L02.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L02.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L02.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L02.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L02.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L03.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L03.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L03.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L03.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L03.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L03.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L03.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L04.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L04.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L04.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L04.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L04.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L04.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L04.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L05.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L05.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L05.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L05.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L05.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L05.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L05.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L06.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L06.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L06.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L06.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L06.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L06.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L06.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L07.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L07.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L07.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L07.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L07.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L07.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L07.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L08.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L08.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L08.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L08.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L08.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L08.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L08.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L09.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L09.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L09.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L09.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L09.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L09.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L09.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L10.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L10.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L10.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L10.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L10.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L10.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L10.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L11.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L11.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L11.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L11.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L11.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L11.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L11.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L12.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L12.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L12.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L12.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L12.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L12.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L12.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L13.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L13.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L13.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L13.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L13.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L13.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L13.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L14.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L14.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L14.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L14.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L14.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L14.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L14.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L15.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L15.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L15.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L15.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L15.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L15.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L15.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L16.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L16.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L16.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L16.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L16.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L16.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L16.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L17.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L17.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L17.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L17.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L17.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L17.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L17.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L18.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L18.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L18.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L18.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L18.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L18.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L18.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L19.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L19.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L19.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L19.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L19.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L19.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L19.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L20.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L20.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L20.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L20.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L20.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L20.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L20.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L21.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L21.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L21.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L21.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L21.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L21.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L21.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L22.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L22.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L22.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L22.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L22.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L22.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L22.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L23.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L23.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L23.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L23.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L23.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L23.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L23.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L24.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L24.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L24.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L24.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L24.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L24.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L24.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L25.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L25.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L25.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L25.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L25.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L25.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L25.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L26.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L26.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L26.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L26.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L26.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L26.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L26.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L27.q_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L27.k_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L27.v_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 3072,
+        "packed_q_bytes": 196608,
+        "scale_bytes": 6144,
+        "zp_bytes": 6144,
+        "total_matrix_bytes": 208896
+      },
+      "L27.o_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 18432,
+        "packed_q_bytes": 1179648,
+        "scale_bytes": 36864,
+        "zp_bytes": 36864,
+        "total_matrix_bytes": 1253376
+      },
+      "L27.gate_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L27.up_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      },
+      "L27.down_proj": {
+        "bits": 4,
+        "group_size": 128,
+        "pad_cols": 0,
+        "num_groups": 107520,
+        "packed_q_bytes": 6881280,
+        "scale_bytes": 215040,
+        "zp_bytes": 215040,
+        "total_matrix_bytes": 7311360
+      }
+    }
+  }
+}

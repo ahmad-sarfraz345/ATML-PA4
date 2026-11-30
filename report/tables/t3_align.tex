@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Teacher bank} & Exact spec. & Orig. draft & Own \\
+\cmidrule(lr){2-7}
+ & \multicolumn{5}{c}{positions 1--64} & 65--192 & 1--64 & 1--64 & rollouts \\
+\cmidrule(lr){2-6}
+Draft & FKL & RKL & TV & Greedy & $1-$TV & $1-$TV & $1-$TV & $1-$TV & $1-$TV \\
+\midrule
+Original 0.5B & 0.200 & 0.243 & 0.131 & 0.879 & 0.869 & 0.912 & 0.874 & 0.858 & -- \\
+Off-policy s6304 & 0.165 & 0.222 & 0.121 & 0.896 & 0.879 & 0.911 & 0.883 & 0.869 & 0.868 \\
+Off-policy s6305 & 0.164 & 0.220 & 0.121 & 0.896 & 0.879 & 0.910 & 0.883 & 0.868 & 0.867 \\
+On-policy s6304 & 0.165 & 0.255 & 0.129 & 0.892 & 0.871 & 0.901 & 0.877 & 0.863 & 0.849 \\
+On-policy s6305 & 0.163 & 0.239 & 0.126 & 0.891 & 0.874 & 0.904 & 0.878 & 0.866 & 0.847 \\
+\bottomrule
+\end{tabular}

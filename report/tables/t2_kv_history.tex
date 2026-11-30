@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Token-wise INT4} & \multicolumn{2}{c}{Channel-K/token-V INT4} & \multicolumn{2}{c}{Hybrid FP16+INT2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+KV quantizer zero-point convention & acc. \% & $K$ err. & acc. \% & $K$ err. & acc. \% & $K$ err. \\
+\midrule
+Run 1: zero-point clamped to $[0, 2^b-1]$ & 92.8 & 0.073 & 1.1 & 0.958 & 0.0 & 0.895 \\
+Run 2: min-anchored offset $\hat x = s q + \min$ & 0.0 & 0.147 & 100.0 & 0.007 & 99.4 & 0.032 \\
+Final: unclamped integer zero-point + scale floor & 92.8 & 0.073 & 100.0 & 0.007 & 97.2 & 0.032 \\
+\bottomrule
+\end{tabular}

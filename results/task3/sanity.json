@@ -1,0 +1,595 @@
+{
+  "tokenizers": {
+    "n_chat_prompts_checked": 920,
+    "plain_probe_strings_identical": true,
+    "chat_template_mismatches": [],
+    "all_identical": true,
+    "target_vocab_len": 151665,
+    "draft_vocab_len": 151665
+  },
+  "eos_ids": [
+    151645,
+    151643
+  ],
+  "model_load_s": {
+    "target": 21.052496891000033,
+    "draft": 3.758155031000001
+  },
+  "vocab_size": {
+    "target": 151936,
+    "draft": 151936
+  },
+  "split_prefill_target": {
+    "n_prompts": 4,
+    "all_logits_finite": true,
+    "max_abs_logit_diff_incremental_vs_full": 0.109375,
+    "max_abs_logit_diff_after_crop_refeed": 0.140625
+  },
+  "split_prefill_draft": {
+    "n_prompts": 4,
+    "all_logits_finite": true,
+    "max_abs_logit_diff_incremental_vs_full": 0.15625,
+    "max_abs_logit_diff_after_crop_refeed": 0.1298828125
+  },
+  "real_sampler_checks": {
+    "self_draft_all_accepted": {
+      "accepted": 19,
+      "proposed": 19,
+      "all_rounds_bonus": true,
+      "pass": true
+    },
+    "one_token_round": {
+      "rounds": [
+        {
+          "gamma_eff": 0,
+          "n_accepted": 0,
+          "n_examined": 0,
+          "bonus": true,
+          "n_emitted": 1,
+          "eos_truncated": false
+        }
+      ],
+      "pass": true
+    },
+    "cap_truncation": {
+      "pass": true
+    },
+    "eos_truncation": {
+      "expected_len": 3,
+      "got_len": 3,
+      "stopped_by": "eos",
+      "pass": true
+    },
+    "cache_consistency": {
+      "rounds": 13,
+      "max_abs_prob_diff_target": 0.003668874502182007,
+      "max_abs_prob_diff_draft": 0.005411595106124878,
+      "pass": true
+    },
+    "all_pass": true
+  },
+  "toy_markov_chi_square": {
+    "exact_sampler": {
+      "residual_mode": "exact",
+      "n_samples": 100000,
+      "gamma": 2,
+      "seq_len": 3,
+      "seed": 6304,
+      "min_expected_count": 600.0,
+      "chi2_statistic": 23.706633333333404,
+      "dof": 26,
+      "p_value": 0.5927360729583591,
+      "rejected_at_0.01": false,
+      "n_rounds": 165466,
+      "n_fully_accepted_bonus_rounds": 100000,
+      "n_one_token_target_only_rounds": 35406,
+      "table": [
+        {
+          "sequence": [
+            0,
+            0,
+            0
+          ],
+          "exact_prob": 0.18,
+          "empirical_freq": 0.1806
+        },
+        {
+          "sequence": [
+            0,
+            0,
+            1
+          ],
+          "exact_prob": 0.09,
+          "empirical_freq": 0.09122
+        },
+        {
+          "sequence": [
+            0,
+            0,
+            2
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02932
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02926
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            1
+          ],
+          "exact_prob": 0.075,
+          "empirical_freq": 0.0741
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.04468
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            0
+          ],
+          "exact_prob": 0.015,
+          "empirical_freq": 0.01444
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            1
+          ],
+          "exact_prob": 0.010000000000000002,
+          "empirical_freq": 0.00981
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            2
+          ],
+          "exact_prob": 0.025,
+          "empirical_freq": 0.02549
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            0
+          ],
+          "exact_prob": 0.036,
+          "empirical_freq": 0.03603
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.01801
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            2
+          ],
+          "exact_prob": 0.006,
+          "empirical_freq": 0.006
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02998
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            1
+          ],
+          "exact_prob": 0.075,
+          "empirical_freq": 0.07547
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.04529
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            0
+          ],
+          "exact_prob": 0.027,
+          "empirical_freq": 0.02739
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.01821
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.04447
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            0
+          ],
+          "exact_prob": 0.036,
+          "empirical_freq": 0.03614
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.01781
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            2
+          ],
+          "exact_prob": 0.006,
+          "empirical_freq": 0.00602
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "exact_prob": 0.008000000000000002,
+          "empirical_freq": 0.00802
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            1
+          ],
+          "exact_prob": 0.020000000000000004,
+          "empirical_freq": 0.02009
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            2
+          ],
+          "exact_prob": 0.012000000000000002,
+          "empirical_freq": 0.01136
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.03015
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            1
+          ],
+          "exact_prob": 0.020000000000000004,
+          "empirical_freq": 0.01915
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            2
+          ],
+          "exact_prob": 0.05,
+          "empirical_freq": 0.05149
+        }
+      ]
+    },
+    "negative_control_residual_replaced_by_p": {
+      "residual_mode": "buggy_p",
+      "n_samples": 100000,
+      "gamma": 2,
+      "seq_len": 3,
+      "seed": 6304,
+      "min_expected_count": 600.0,
+      "chi2_statistic": 19436.539375925928,
+      "dof": 26,
+      "p_value": 0.0,
+      "rejected_at_0.01": true,
+      "n_rounds": 163496,
+      "n_fully_accepted_bonus_rounds": 100000,
+      "n_one_token_target_only_rounds": 33490,
+      "table": [
+        {
+          "sequence": [
+            0,
+            0,
+            0
+          ],
+          "exact_prob": 0.18,
+          "empirical_freq": 0.09162
+        },
+        {
+          "sequence": [
+            0,
+            0,
+            1
+          ],
+          "exact_prob": 0.09,
+          "empirical_freq": 0.04712
+        },
+        {
+          "sequence": [
+            0,
+            0,
+            2
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.01528
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02968
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            1
+          ],
+          "exact_prob": 0.075,
+          "empirical_freq": 0.07423
+        },
+        {
+          "sequence": [
+            0,
+            1,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.04394
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            0
+          ],
+          "exact_prob": 0.015,
+          "empirical_freq": 0.01433
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            1
+          ],
+          "exact_prob": 0.010000000000000002,
+          "empirical_freq": 0.00924
+        },
+        {
+          "sequence": [
+            0,
+            2,
+            2
+          ],
+          "exact_prob": 0.025,
+          "empirical_freq": 0.0243
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            0
+          ],
+          "exact_prob": 0.036,
+          "empirical_freq": 0.06053
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.03056
+        },
+        {
+          "sequence": [
+            1,
+            0,
+            2
+          ],
+          "exact_prob": 0.006,
+          "empirical_freq": 0.01025
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02675
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            1
+          ],
+          "exact_prob": 0.075,
+          "empirical_freq": 0.06787
+        },
+        {
+          "sequence": [
+            1,
+            1,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.03998
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            0
+          ],
+          "exact_prob": 0.027,
+          "empirical_freq": 0.04663
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.03163
+        },
+        {
+          "sequence": [
+            1,
+            2,
+            2
+          ],
+          "exact_prob": 0.045,
+          "empirical_freq": 0.0761
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            0
+          ],
+          "exact_prob": 0.036,
+          "empirical_freq": 0.06147
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            1
+          ],
+          "exact_prob": 0.018,
+          "empirical_freq": 0.0298
+        },
+        {
+          "sequence": [
+            2,
+            0,
+            2
+          ],
+          "exact_prob": 0.006,
+          "empirical_freq": 0.00959
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            0
+          ],
+          "exact_prob": 0.008000000000000002,
+          "empirical_freq": 0.01385
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            1
+          ],
+          "exact_prob": 0.020000000000000004,
+          "empirical_freq": 0.03285
+        },
+        {
+          "sequence": [
+            2,
+            1,
+            2
+          ],
+          "exact_prob": 0.012000000000000002,
+          "empirical_freq": 0.02042
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            0
+          ],
+          "exact_prob": 0.03,
+          "empirical_freq": 0.02744
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            1
+          ],
+          "exact_prob": 0.020000000000000004,
+          "empirical_freq": 0.01791
+        },
+        {
+          "sequence": [
+            2,
+            2,
+            2
+          ],
+          "exact_prob": 0.05,
+          "empirical_freq": 0.04663
+        }
+      ]
+    },
+    "pass": true,
+    "wall_s": 62.534496374000014
+  }
+}

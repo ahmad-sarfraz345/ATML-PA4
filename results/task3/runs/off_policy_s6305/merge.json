@@ -1,0 +1,10 @@
+{
+  "adapter_dir": "/kaggle/working/ATML-PA4/results/task3/runs/off_policy_s6305/adapter",
+  "merged_dir": "/kaggle/working/task3_work/merged/off_policy_s6305",
+  "n_verify_prompts": 8,
+  "merged_vs_unmerged_max_abs_logit_diff": 0.546875,
+  "merged_vs_unmerged_max_kl": 0.013535795733332634,
+  "merge_s": 0.04525014000000738,
+  "save_s": 0.7411049580000508,
+  "verify_prompts": "first 4 GSM8K + first 4 short-form training prompts"
+}

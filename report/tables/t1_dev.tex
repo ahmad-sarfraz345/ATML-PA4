@@ -1,0 +1,23 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+P3 sensitivity measure, allocation unit & $\lambda$ & Dev PPL 50\% & Dev PPL 75\% & Mean dev NLL \\
+\midrule
+OWL outlier ratio, block & 0.05 & 17.04 & 675.6 & 4.675 \\
+OWL outlier ratio, block & 0.10 & 19.01 & 337.2 & 4.383 \\
+OWL outlier ratio, block & 0.15 & 25.93 & 218.3 & 4.321 \\
+OWL outlier ratio, projection & 0.05 & 16.85 & 7,776.0 & 5.892 \\
+OWL outlier ratio, projection & 0.10 & 16.91 & 7,737.9 & 5.891 \\
+OWL outlier ratio, projection & 0.15 & 16.98 & 1,407.7 & 5.041 \\
+ShortGPT block influence, block & 0.05 & 16.81 & 220.2 & 4.108 \\
+ShortGPT block influence, block & 0.10 & 16.96 & 205.2 & 4.077 \\
+ShortGPT block influence, block $\star$ & 0.15 & 16.97 & 196.5 & 4.056 \\
+Isolated-pruning output error, projection & 0.05 & 19.16 & 5,753.8 & 5.805 \\
+Isolated-pruning output error, projection & 0.10 & 24.98 & 57,619.3 & 7.090 \\
+Isolated-pruning output error, projection & 0.15 & 48.93 & 64,643.9 & 7.484 \\
+\midrule
+Q3 sensitivity measure & bits used (INT4 / INT3 budget) & Dev PPL INT4 & Dev PPL INT3 & Mean dev NLL \\
+\midrule
+Q3: relative output MSE & 3/17/97/79 ; 14/73/80/29 & 14.92 & 21.38 & 2.882 \\
+Q3: diagonal-Fisher-weighted error $\star$ & 0/7/140/49 ; 10/117/67/2 & 13.09 & 16.03 & 2.673 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Mechanism at $T=256$ & Attended pairs per layer & Persistent state bytes per layer (FP32) \\
+\midrule
+Dense causal & 131,584 & 262,144 (KV cache) \\
+Sliding window $W=64$ & 57,472 & 65,536 (64-token KV buffer) \\
+Local + dilated (2+2 heads) & 45,376 & 262,144 (KV cache; dilated heads reach back 252) \\
+Linear ELU+1 & -- & 16,896 (recurrent $S,z$); training cumsum tensor 4,325,376 \\
+B3 gated linear & -- & 16,896 (identical to ELU+1) \\
+\bottomrule
+\end{tabular}

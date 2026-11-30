@@ -1,0 +1,63 @@
+{
+  "selection_criterion": "lowest mean C4 dev NLL across INT4-matched and INT3-matched Q3 allocations on 32-seq dev manifest",
+  "selected_sensitivity": "fisher",
+  "all_candidates": [
+    {
+      "sensitivity_name": "rel_mse",
+      "mean_dev_nll_int4_int3": 2.882347978491139,
+      "by_budget": {
+        "int4": {
+          "dev_mean_nll": 2.7024733101085205,
+          "dev_perplexity": 14.916579464920062,
+          "total_packed_bytes": 1163164672,
+          "bit_histogram": {
+            "2": 3,
+            "3": 17,
+            "4": 97,
+            "8": 79
+          }
+        },
+        "int3": {
+          "dev_mean_nll": 3.062222646873758,
+          "dev_perplexity": 21.375013510092984,
+          "total_packed_bytes": 999390208,
+          "bit_histogram": {
+            "2": 14,
+            "3": 73,
+            "4": 80,
+            "8": 29
+          }
+        }
+      }
+    },
+    {
+      "sensitivity_name": "fisher",
+      "mean_dev_nll_int4_int3": 2.6729587118219724,
+      "by_budget": {
+        "int4": {
+          "dev_mean_nll": 2.5715111622371785,
+          "dev_perplexity": 13.085583947577181,
+          "total_packed_bytes": 1163164672,
+          "bit_histogram": {
+            "2": 0,
+            "3": 7,
+            "4": 140,
+            "8": 49
+          }
+        },
+        "int3": {
+          "dev_mean_nll": 2.774406261406766,
+          "dev_perplexity": 16.029107070279082,
+          "total_packed_bytes": 999390208,
+          "bit_histogram": {
+            "2": 10,
+            "3": 117,
+            "4": 67,
+            "8": 2
+          }
+        }
+      }
+    }
+  ],
+  "dev_selection_time_s": 21.346766265000042
+}

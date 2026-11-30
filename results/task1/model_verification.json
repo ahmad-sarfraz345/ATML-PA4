@@ -1,0 +1,16 @@
+{
+  "num_layers": 28,
+  "num_eligible_matrices": 196,
+  "total_unique_params": 1543714304,
+  "eligible_params": 1310195712,
+  "excluded_params": 233518592,
+  "fp16_unique_bytes": 3087428608,
+  "fp16_eligible_bytes": 2620391424,
+  "fp16_excluded_bytes": 467037184,
+  "tied_parameter_groups": [
+    [
+      "model.embed_tokens.weight",
+      "lm_head.weight"
+    ]
+  ]
+}

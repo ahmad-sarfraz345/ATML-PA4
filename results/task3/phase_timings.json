@@ -1,0 +1,8 @@
+{
+  "1_sanity_pool_banks": 1593.6821421280001,
+  "2_distillation": 2472.311525792,
+  "3_student_banks_quality": 4535.371720591,
+  "4_bank_metrics": 227.2127327849994,
+  "5_speed_single_gpu": 10868.068323913,
+  "6_analysis": 11.066002908002702
+}

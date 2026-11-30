@@ -1,0 +1,175 @@
+{
+  "condition": "fp16_baseline",
+  "category": "baseline",
+  "compression_time_s": 0.0,
+  "eval_time_s": 202.222925782,
+  "wikitext2": {
+    "num_windows": 437,
+    "n_scored_tokens": 50000,
+    "total_nll": 138963.8565826416,
+    "mean_nll": 2.779277131652832,
+    "perplexity": 16.107373228388003
+  },
+  "c4_val": {
+    "num_windows": 177,
+    "n_scored_tokens": 50000,
+    "total_nll": 135275.80224227905,
+    "mean_nll": 2.705516044845581,
+    "perplexity": 14.962035780100273
+  },
+  "hellaswag": {
+    "num_examples": 2000,
+    "prompt_format": "lm-eval hellaswag zero-shot v1: query = preprocess(activity_label + \": \" + ctx_a + \" \" + capitalize(ctx_b)); continuation = \" \" + preprocess(ending); acc_norm = argmax(sum_logprob / len(preprocess(ending)))",
+    "bpe_boundary_fallbacks": 0,
+    "acc": 0.5045,
+    "acc_norm": 0.6945,
+    "raw_correct": 1009,
+    "norm_correct": 1389
+  },
+  "calibration_layer_error": {
+    "num_sequences": 32,
+    "per_layer_mse": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "per_layer_rel_l2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_layer_rel_l2": 0.0,
+    "final_layer_rel_l2": 0.0,
+    "final_layer_mse": 0.0
+  },
+  "storage": {
+    "storage_format": "dense_fp16_unique",
+    "fp16_unique_bytes": 3087428608,
+    "fp16_eligible_bytes": 2620391424,
+    "fp16_excluded_bytes": 467037184,
+    "effective_bits_per_eligible_weight": 16.0
+  },
+  "runtime_resources": {
+    "execution_mode": "dense_fp16_cuda",
+    "prefill_512": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 123.00421410000126,
+      "std_ms": 1.6706409978732732,
+      "median_ms": 122.56657899999368,
+      "tokens_per_sec": 4162.45901610939,
+      "all_ms": [
+        122.08887899998899,
+        120.92933999997513,
+        122.0126119999918,
+        122.56951699998808,
+        121.73900800002002,
+        122.63778400000547,
+        125.28211300002567,
+        123.92203100000643,
+        126.29721600001176,
+        122.56364099999928
+      ]
+    },
+    "prefill_2048": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 771.1160305999954,
+      "std_ms": 2.3013967728943303,
+      "median_ms": 771.4037265000115,
+      "tokens_per_sec": 2655.8908370851505,
+      "all_ms": [
+        773.4420179999688,
+        773.0255559999932,
+        769.5132189999754,
+        771.7992440000216,
+        772.7764339999794,
+        765.9338580000394,
+        771.0082090000014,
+        769.7480759999848,
+        773.1115829999453,
+        770.8021090000443
+      ]
+    },
+    "decode_64": {
+      "reps": 10,
+      "warmup_reps": 3,
+      "mean_ms": 2050.2053455999826,
+      "std_ms": 23.4443140764007,
+      "median_ms": 2046.256396499956,
+      "tokens_per_sec": 31.216385293967086,
+      "all_ms": [
+        2020.4142940000338,
+        2026.6998409999815,
+        2039.6358489999784,
+        2048.0725159999906,
+        2026.9142859999647,
+        2089.293643000019,
+        2056.1872170000015,
+        2076.150284999926,
+        2044.4402769999215,
+        2074.245248000011
+      ]
+    },
+    "peak_allocated_bytes": 3785276928,
+    "peak_reserved_bytes": 10825498624,
+    "peak_allocated_by_op_bytes": {
+      "prefill_512": 3270032896,
+      "prefill_2048": 3785276928,
+      "decode_64": 3614532608
+    }
+  },
+  "compression_meta": {
+    "achieved_sparsity": 0.0
+  }
+}

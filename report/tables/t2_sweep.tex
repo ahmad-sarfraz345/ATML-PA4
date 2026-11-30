@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$T=256$} & \multicolumn{2}{c}{$T=1024$} & \multicolumn{2}{c}{$T=4096$} & \multicolumn{2}{c}{$T=8192$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Attention operator (forward only) & ms & MiB & ms & MiB & ms & MiB & ms & MiB \\
+\midrule
+Dense (SDPA, causal) & 0.6 & 24 & 2.2 & 92 & 30.2 & 1,142 & 119.9 & 4,474 \\
+Window 64 (dense bool mask) & 0.8 & 24 & 2.2 & 92 & 30.0 & 1,142 & 116.4 & 4,474 \\
+Local+dilated (dense bool mask) & 0.6 & 24 & 2.2 & 95 & 29.2 & 1,190 & 112.8 & 4,666 \\
+Linear ELU+1, parallel cumsum & 0.7 & 44 & 1.9 & 121 & 8.0 & 430 & 16.7 & 842 \\
+Linear ELU+1, chunked scan & 2.2 & 20 & 7.9 & 26 & 34.0 & 50 & 61.7 & 82 \\
+B3 gated linear, chunked scan & 4.2 & 23 & 13.6 & 36 & 50.4 & 90 & 94.3 & 161 \\
+\bottomrule
+\end{tabular}

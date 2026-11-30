@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795900225.860673     311 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[off_policy s6304] 100 presentations, 4618/40000 tokens, 18 updates
+[off_policy s6304] 200 presentations, 9441/40000 tokens, 36 updates
+[off_policy s6304] 300 presentations, 14425/40000 tokens, 56 updates
+[off_policy s6304] 400 presentations, 18866/40000 tokens, 73 updates
+[off_policy s6304] 500 presentations, 23704/40000 tokens, 92 updates
+[off_policy s6304] 600 presentations, 28317/40000 tokens, 110 updates
+[off_policy s6304] 700 presentations, 33672/40000 tokens, 131 updates
+[off_policy s6304] 800 presentations, 38305/40000 tokens, 149 updates
+[train] off_policy_s6304: 157 updates, 0 skipped, 197.0s
+[train] off_policy_s6304: merged (max |dlogit| merged vs unmerged = 5.000e-01)
+[on_policy s6304] 100 presentations, 4877/40000 tokens, 19 updates
+[on_policy s6304] 200 presentations, 9695/40000 tokens, 37 updates
+[on_policy s6304] 300 presentations, 14435/40000 tokens, 56 updates
+[on_policy s6304] 400 presentations, 18798/40000 tokens, 73 updates
+[on_policy s6304] 500 presentations, 23677/40000 tokens, 92 updates
+[on_policy s6304] 600 presentations, 28742/40000 tokens, 112 updates
+[on_policy s6304] 700 presentations, 34006/40000 tokens, 132 updates
+[on_policy s6304] 800 presentations, 38426/40000 tokens, 150 updates
+[train] on_policy_s6304: 157 updates, 1 skipped, 2156.0s
+[train] on_policy_s6304: merged (max |dlogit| merged vs unmerged = 2.422e-01)

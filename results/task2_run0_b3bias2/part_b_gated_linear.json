@@ -1,0 +1,12 @@
+{
+  "description": "First Task 2 Part B run of the B3 gated linear intervention, forget-gate bias initialized at 2.0. Only the B3 rows are kept; all other Part B runs are deterministic and identical to results/task2. Values were transcribed from the run log printed by the Kaggle notebook (3 decimals as printed).",
+  "forget_gate_bias_init": 2.0,
+  "attn_mode": "gated_linear",
+  "K": 16,
+  "train_regime": "mixed",
+  "runs": [
+    {"seed": 6304, "near_acc": 0.027, "far_acc": 0.027, "mixed_acc": 0.026, "train_time_s": 200.4},
+    {"seed": 6305, "near_acc": 0.064, "far_acc": 0.063, "mixed_acc": 0.061, "train_time_s": 199.8},
+    {"seed": 6306, "near_acc": 0.062, "far_acc": 0.062, "mixed_acc": 0.064, "train_time_s": 200.2}
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "selection_criterion": "lowest mean C4 dev NLL across 50% and 75% sparsity on 32-seq dev manifest",
+  "selected": {
+    "scheme": "shortgpt_block",
+    "lambda": 0.15,
+    "mean_dev_nll_50_75": 4.05624506104949,
+    "by_sparsity": {
+      "0.5": {
+        "dev_mean_nll": 2.831574934569357,
+        "dev_perplexity": 16.972169843545142,
+        "achieved_sparsity": 0.5
+      },
+      "0.75": {
+        "dev_mean_nll": 5.280915187529621,
+        "dev_perplexity": 196.5496728745896,
+        "achieved_sparsity": 0.75
+      }
+    }
+  },
+  "all_candidates": [
+    {
+      "scheme": "owl_block",
+      "lambda": 0.05,
+      "mean_dev_nll_50_75": 4.675465430765469,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.8352917374463464,
+          "dev_perplexity": 17.035369430695535,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 6.515639124084592,
+          "dev_perplexity": 675.625632176608,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "owl_block",
+      "lambda": 0.1,
+      "mean_dev_nll_50_75": 4.382800921535305,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.944990438024592,
+          "dev_perplexity": 19.010480607851296,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 5.8206114050460185,
+          "dev_perplexity": 337.1781430396604,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "owl_block",
+      "lambda": 0.15,
+      "mean_dev_nll_50_75": 4.320703599784239,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 3.255394534355507,
+          "dev_perplexity": 25.929842729968872,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 5.386012665212971,
+          "dev_perplexity": 218.33108849521307,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "owl_proj",
+      "lambda": 0.05,
+      "mean_dev_nll_50_75": 5.891652269606022,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.8245078383593176,
+          "dev_perplexity": 16.852648717461275,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 8.958796700852725,
+          "dev_perplexity": 7775.994982245628,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "owl_proj",
+      "lambda": 0.1,
+      "mean_dev_nll_50_75": 5.890813237766931,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.827734803500241,
+          "dev_perplexity": 16.90711946774256,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 8.95389167203362,
+          "dev_perplexity": 7737.946892532973,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "owl_proj",
+      "lambda": 0.15,
+      "mean_dev_nll_50_75": 5.040907794482088,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.8321119558554573,
+          "dev_perplexity": 16.981286707778416,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 7.249703633108718,
+          "dev_perplexity": 1407.6875943813968,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "shortgpt_block",
+      "lambda": 0.05,
+      "mean_dev_nll_50_75": 4.1080585599178905,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.82170272946591,
+          "dev_perplexity": 16.805441444391942,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 5.394414390369871,
+          "dev_perplexity": 220.17317380530375,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "shortgpt_block",
+      "lambda": 0.1,
+      "mean_dev_nll_50_75": 4.07741574251955,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.830731132492394,
+          "dev_perplexity": 16.957854731790476,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 5.324100352546707,
+          "dev_perplexity": 205.22364845670802,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "shortgpt_block",
+      "lambda": 0.15,
+      "mean_dev_nll_50_75": 4.05624506104949,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.831574934569357,
+          "dev_perplexity": 16.972169843545142,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 5.280915187529621,
+          "dev_perplexity": 196.5496728745896,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "recon_proj",
+      "lambda": 0.05,
+      "mean_dev_nll_50_75": 5.805339077914065,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 2.953061329641921,
+          "dev_perplexity": 19.16453297015279,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 8.657616826186208,
+          "dev_perplexity": 5753.805990328731,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "recon_proj",
+      "lambda": 0.1,
+      "mean_dev_nll_50_75": 7.089783063840025,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 3.2179528514466407,
+          "dev_perplexity": 24.97693630968487,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 10.961613276233411,
+          "dev_perplexity": 57619.32398278332,
+          "achieved_sparsity": 0.75
+        }
+      }
+    },
+    {
+      "scheme": "recon_proj",
+      "lambda": 0.15,
+      "mean_dev_nll_50_75": 7.483558412167424,
+      "by_sparsity": {
+        "0.5": {
+          "dev_mean_nll": 3.8904684630392117,
+          "dev_perplexity": 48.93380483405485,
+          "achieved_sparsity": 0.5
+        },
+        "0.75": {
+          "dev_mean_nll": 11.076648361295637,
+          "dev_perplexity": 64643.857061097304,
+          "achieved_sparsity": 0.75
+        }
+      }
+    }
+  ],
+  "dev_selection_time_s": 109.51184670199996
+}

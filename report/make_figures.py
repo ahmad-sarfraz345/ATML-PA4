@@ -617,7 +617,7 @@ def fig_t3_speed():
     cond = load_csv("task3", "analysis", "speed_main_conditions.csv")
     bd = load_csv("task3", "analysis", "speed_main_breakdown.csv")
     wl = load_csv("task3", "analysis", "alignment_by_workload.csv")
-    fig = plt.figure(figsize=(TEXTW, 1.85))
+    fig = plt.figure(figsize=(TEXTW, 1.7))
     gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.15], wspace=0.6)
 
     # (a) measured vs predicted speedup
@@ -691,7 +691,7 @@ def fig_t3_speed():
     ax.set_xlabel("ms per output token")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="upper center", fontsize=6.2, handlelength=0.9, ncol=3, columnspacing=0.6, labelspacing=0.2,
-              bbox_to_anchor=(0.3, -0.24), borderaxespad=0.0)
+              bbox_to_anchor=(0.3, -0.3), borderaxespad=0.0)
     panel_label(ax, "(c)", x=-0.42)
     save(fig, "t3_speed.pdf")
 
